@@ -47,6 +47,10 @@ data class ReservarUiState(
 }
 
 class ReservarViewModel : ViewModel() {
+    private companion object {
+        const val MENSAJE_ERROR_CONEXION = "Revisa tu conexión e inténtalo de nuevo."
+    }
+
     private val _uiState = MutableStateFlow(ReservarUiState(cargandoDatos = true))
     val uiState: StateFlow<ReservarUiState> = _uiState
     private var disponibilidadJob: Job? = null
@@ -95,7 +99,7 @@ class ReservarViewModel : ViewModel() {
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
                     cargandoDatos = false,
-                    errorCargaDatos = e.localizedMessage ?: "Revisa tu conexión e inténtalo de nuevo."
+                    errorCargaDatos = e.localizedMessage ?: MENSAJE_ERROR_CONEXION
                 )
             }
         }
@@ -203,7 +207,7 @@ class ReservarViewModel : ViewModel() {
                     _uiState.value = actual.copy(
                         horariosDisponibles = emptyList(),
                         cargandoDisponibilidad = false,
-                        errorDisponibilidad = e.localizedMessage ?: "Revisa tu conexión e inténtalo de nuevo."
+                        errorDisponibilidad = e.localizedMessage ?: MENSAJE_ERROR_CONEXION
                     )
                 }
             }
@@ -267,7 +271,7 @@ class ReservarViewModel : ViewModel() {
                 throw cancelacion
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
-                    error = e.localizedMessage ?: "Revisa tu conexión e inténtalo de nuevo.",
+                    error = e.localizedMessage ?: MENSAJE_ERROR_CONEXION,
                     enviandoReserva = false
                 )
             }

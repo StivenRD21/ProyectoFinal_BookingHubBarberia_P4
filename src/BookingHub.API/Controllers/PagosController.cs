@@ -1,6 +1,6 @@
+using Aplicada1.Core;
 using BookingHub.API.Seguridad;
 using BookingHub.Application.DTOs;
-using BookingHub.Application.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,7 +9,7 @@ namespace BookingHub.API.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize(Roles = RolesSistema.Personal)]
-public class PagosController(PagoService pagoService) : ControllerBase
+public class PagosController(IServiceResult<PagoDto, int> pagoService) : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<List<PagoDto>>> GetPagos(DateOnly? fecha, int? citaId)

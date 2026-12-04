@@ -1,6 +1,6 @@
+using Aplicada1.Core;
 using BookingHub.API.Seguridad;
 using BookingHub.Application.DTOs;
-using BookingHub.Application.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
@@ -9,7 +9,7 @@ namespace BookingHub.API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class ClientesController(ClienteService clienteService) : ControllerBase
+public class ClientesController(IServiceResult<ClienteDto, int> clienteService) : ControllerBase
 {
     [Authorize(Roles = RolesSistema.Personal)]
     [HttpGet]

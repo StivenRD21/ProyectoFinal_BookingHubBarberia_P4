@@ -5,11 +5,8 @@
 -- Va con EXEC porque SQL Server revisa todo el bloque antes de correrlo y la columna aún no existe.
 
 IF COL_LENGTH('Barberos', 'comisionPorcentaje') IS NULL
-    EXEC('ALTER TABLE Barberos
-              ADD comisionPorcentaje DECIMAL(5, 2) NOT NULL
-                  CONSTRAINT DF_Barberos_comisionPorcentaje DEFAULT (50)
-                  CONSTRAINT CK_Barberos_comisionPorcentaje CHECK (comisionPorcentaje BETWEEN 0 AND 100);');
+    EXEC('ALTER TABLE Barberos ADD comisionPorcentaje DECIMAL(5, 2) NOT NULL CONSTRAINT DF_Barberos_comisionPorcentaje DEFAULT (50) CONSTRAINT CK_Barberos_comisionPorcentaje CHECK (comisionPorcentaje BETWEEN 0 AND 100);');
 
-EXEC('SELECT b.barberoId, u.nombre, b.comisionPorcentaje
-      FROM Barberos b
-      JOIN Usuarios u ON u.usuarioId = b.usuarioId;');
+SELECT b.barberoId, u.nombre, b.comisionPorcentaje
+FROM Barberos b
+JOIN Usuarios u ON u.usuarioId = b.usuarioId;
