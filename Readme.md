@@ -1,8 +1,8 @@
 # BookingHub / CerquilloApp
 
-[![SonarCloud Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=TesisEnel_UASD_BookingHubBarberia_P4_2026_03&metric=alert_status)](https://sonarcloud.io/project/overview?id=TesisEnel_UASD_BookingHubBarberia_P4_2026_03)
+[![SonarCloud Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=Wilmert12_ProyectoFinal_BookingHubBarberia_P4&metric=alert_status)](https://sonarcloud.io/project/overview?id=Wilmert12_ProyectoFinal_BookingHubBarberia_P4)
 
-Último análisis público de SonarCloud: **24 de noviembre de 2026 (14:49 UTC)**.
+Último análisis público de SonarCloud: **4 de diciembre de 2026 (22:32 UTC)**. El análisis reportó Quality Gate aprobado, calificaciones A en Seguridad, Fiabilidad y Mantenibilidad, cero vulnerabilidades abiertas y 1,5 % de código duplicado.
 
 Solución para la administración de una barbería: API ASP.NET Core, clientes Blazor WebAssembly y WinForms, aplicación Android y pruebas unitarias.
 
@@ -37,10 +37,18 @@ dotnet build .\BookingHub.slnx --configuration Release --no-restore
 dotnet test .\BookingHub.slnx --configuration Release --no-build
 ```
 
-Para ejecutar solo las pruebas unitarias de Application:
+Las pruebas de Application ejercitan reglas de negocio y persistencia relacional con SQLite en memoria. Las pruebas de integración de la API atraviesan HTTP y cubren el flujo de reservar, consultar y cancelar; tampoco requieren un SQL Server local:
 
 ```powershell
 dotnet test .\tests\BookingHub.Application.UnitTests\BookingHub.Application.UnitTests.csproj --configuration Release
+dotnet test .\tests\BookingHub.API.IntegrationTests\BookingHub.API.IntegrationTests.csproj --configuration Release
+```
+
+Para compilar las variantes Android en Windows:
+
+```powershell
+cd .\src\BookingHub.Android
+.\gradlew.bat --no-daemon :app:assembleDebug :app:assembleRelease
 ```
 
 ## Ejecutar localmente
@@ -69,4 +77,4 @@ La aplicación Android y sus instrucciones de configuración están en `src\Book
 
 ## CI y análisis de calidad
 
-El workflow `Build solution` restaura, compila y ejecuta las pruebas en cada push o pull request a `main`. Inicia el análisis de SonarCloud únicamente si el secreto de repositorio `SONAR_TOKEN` está configurado; si falta, el log indica explícitamente que el análisis se omitió. El último run público disponible omitió SonarCloud por no tener ese secreto, aunque el build y las pruebas sí finalizaron correctamente.
+Los workflows `Build solution` y `Android build` validan .NET y las variantes Android, respectivamente, en cada push o pull request a `main`. `Build solution` restaura, compila y ejecuta las pruebas; el análisis con SonarScanner de .NET se inicia solo cuando está configurado el secreto `SONAR_TOKEN`. En los pull requests desde forks, las pruebas también se ejecutan, pero GitHub restringe la publicación de anotaciones que requiere permisos de escritura. El análisis vigente de SonarCloud está enlazado en el badge superior.
