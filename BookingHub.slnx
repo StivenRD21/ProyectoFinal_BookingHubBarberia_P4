@@ -7,6 +7,7 @@
     <Project Path="src/BookingHub.WinForms/BookingHub.WinForms.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/BookingHub.API.IntegrationTests/BookingHub.API.IntegrationTests.csproj" />
     <Project Path="tests/BookingHub.Application.UnitTests/BookingHub.Application.UnitTests.csproj" />
   </Folder>
 </Solution>

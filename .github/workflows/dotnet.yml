@@ -75,7 +75,7 @@ jobs:
 
       - name: Publish test results
         uses: dorny/test-reporter@d61b558e8df85cb60d09ca3e5b09653b4477cea7 # v1
-        if: success() || failure()
+        if: ${{ always() && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
         with:
           name: .NET test results
           path: 'TestResults/**/*.trx'

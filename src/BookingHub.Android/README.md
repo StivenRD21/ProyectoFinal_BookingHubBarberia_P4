@@ -82,8 +82,8 @@ La compilación limita el paralelismo de Gradle para reducir el consumo de memor
 
 ## Límites del contrato actual de la API
 
-- El backend actual crea clientes sin credenciales y permite consultar citas pasando un `clienteId`. La sesión cifrada del dispositivo conserva el perfil entre reinicios, pero **no autentica al cliente ante la API** ni protege sus citas contra acceso desde otro cliente. Se necesita autenticación/autorización de clientes en el backend antes de publicar la app con datos reales.
-- La app consulta la disponibilidad y envía los detalles de servicio, pero el backend todavía debe volver a validar al guardar que el cliente sea dueño de la reserva, que cada servicio exista y esté activo, que sus precios vengan del catálogo y que el horario siga dentro de la jornada disponible.
-- La API actual solo permite al personal eliminar citas. Por eso la app no muestra una acción de cancelación; indica al cliente que contacte a la barbería.
+- El backend crea clientes sin contraseña ni token de cliente. Para consultar, reservar o cancelar, comprueba el `clienteId` junto con el teléfono enviado en `X-Cliente-Telefono`; esto es una verificación básica, no una identidad fuerte, porque el teléfono puede conocerse o copiarse. Antes de publicar con datos reales, conviene implementar autenticación de clientes y autorización asociada a una identidad del servidor.
+- Al reservar, el backend vuelve a comprobar el teléfono del cliente, que los artículos estén activos, toma precio y duración del catálogo, y valida la disponibilidad del barbero. La app no es la autoridad para esos datos.
+- El cliente puede cancelar citas pendientes o confirmadas que aún no empiezan. La API verifica de nuevo el teléfono y el estado de la cita; Android ofrece esta acción en **Mis Citas**.
 - Los barberos ven su agenda por día o por semana (`GET /api/Citas/mias?fecha=AAAA-MM-DD&dias=1..7`) y marcan sus citas como confirmada, en proceso, completada o "no vino" (`PUT /api/Citas/{id}/estado`).
 - Los mensajes de error muestran el motivo que da la API (`description`), por ejemplo "Esa hora ya no está disponible" o el límite de intentos.
