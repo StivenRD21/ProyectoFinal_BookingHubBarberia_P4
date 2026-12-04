@@ -1,6 +1,6 @@
+using Aplicada1.Core;
 using BookingHub.API.Seguridad;
 using BookingHub.Application.DTOs;
-using BookingHub.Application.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -8,7 +8,7 @@ namespace BookingHub.API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class CatalogoItemsController(CatalogoItemService catalogoItemService) : ControllerBase
+public class CatalogoItemsController(IServiceResult<CatalogoItemDto, int> catalogoItemService) : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<List<CatalogoItemDto>>> GetCatalogoItems(bool incluirInactivos = false)

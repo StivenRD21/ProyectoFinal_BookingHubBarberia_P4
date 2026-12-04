@@ -7,7 +7,7 @@ import retrofit2.http.Body
 import retrofit2.http.POST
 
 /** Operaciones de autenticación existentes en la API de BookingHub. */
-interface AuthApi {
+fun interface AuthApi {
     @POST("api/Auth/login")
     suspend fun iniciarSesion(@Body credenciales: LoginDto): Response<SesionDto>
 }

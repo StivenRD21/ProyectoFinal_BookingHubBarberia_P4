@@ -2,6 +2,8 @@
 GO
 SET NOCOUNT ON;
 
+DECLARE @hashPrueba VARCHAR(255) = 'HASH_DE_PRUEBA';
+
 INSERT INTO Roles (descripcion)
 SELECT v.d FROM (VALUES ('Admin'), ('Recepcion'), ('Barbero'), ('Cliente')) v(d)
 WHERE NOT EXISTS (SELECT 1 FROM Roles r WHERE r.descripcion = v.d);
@@ -20,7 +22,7 @@ DECLARE @rolAdmin   INT = (SELECT rolId FROM Roles WHERE descripcion = 'Admin');
 DECLARE @rolBarbero INT = (SELECT rolId FROM Roles WHERE descripcion = 'Barbero');
 
 INSERT INTO Usuarios (nombre, email, passwordHash, telefono, rolId)
-SELECT v.n, v.e, 'HASH_DE_PRUEBA', v.t, v.r FROM (VALUES
+SELECT v.n, v.e, @hashPrueba, v.t, v.r FROM (VALUES
     ('Administrador', 'admin@bookinghub.com',  '8090000000', @rolAdmin),
     ('Carlos Pérez',  'carlos@bookinghub.com', '8090000001', @rolBarbero),
     ('Luis Gómez',    'luis@bookinghub.com',   '8090000002', @rolBarbero)) v(n, e, t, r)
@@ -29,14 +31,14 @@ WHERE NOT EXISTS (SELECT 1 FROM Usuarios u WHERE u.email = v.e);
 DECLARE @rolRecepcion INT = (SELECT rolId FROM Roles WHERE descripcion = 'Recepcion');
 
 UPDATE Usuarios SET passwordHash = 'AQAAAAIAAYagAAAAEItv+1WJiSvnSyxSbZfaHuFv6AyXIgfLilbLNqI3EUK1Vzg1t2LjiXelSDEi+P2N0Q=='
-WHERE email = 'admin@bookinghub.com' AND passwordHash = 'HASH_DE_PRUEBA';
+WHERE email = 'admin@bookinghub.com' AND passwordHash = @hashPrueba;
 
 INSERT INTO Usuarios (nombre, email, passwordHash, telefono, rolId)
-SELECT N'Recepción', 'recepcion@bookinghub.com', 'HASH_DE_PRUEBA', '8090000003', @rolRecepcion
+SELECT N'Recepción', 'recepcion@bookinghub.com', @hashPrueba, '8090000003', @rolRecepcion
 WHERE NOT EXISTS (SELECT 1 FROM Usuarios u WHERE u.email = 'recepcion@bookinghub.com');
 
 UPDATE Usuarios SET passwordHash = 'AQAAAAIAAYagAAAAEA15VgqwIimMZ90XYUjVMk4oPtCEq/fosm2FfNrtEgxUMb38/h/8y9MeKhPMYuptuQ=='
-WHERE email = 'recepcion@bookinghub.com' AND passwordHash = 'HASH_DE_PRUEBA';
+WHERE email = 'recepcion@bookinghub.com' AND passwordHash = @hashPrueba;
 
 INSERT INTO Barberos (usuarioId, apodo, cedula, colorHex)
 SELECT u.usuarioId, v.apodo, v.cedula, v.color

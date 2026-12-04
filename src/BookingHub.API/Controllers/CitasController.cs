@@ -1,3 +1,4 @@
+using Aplicada1.Core;
 using BookingHub.API.Seguridad;
 using BookingHub.Application.DTOs;
 using BookingHub.Application.Services;
@@ -9,7 +10,11 @@ namespace BookingHub.API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class CitasController(CitaService citaService, BarberoService barberoService, ReservaService reservaService) : ControllerBase
+public class CitasController(
+    IServiceResult<CitaDto, int> citaService,
+    CitaService citaOperations,
+    BarberoService barberoService,
+    ReservaService reservaService) : ControllerBase
 {
     private bool EsPersonal => User.IsInRole(RolesSistema.Admin) || User.IsInRole(RolesSistema.Recepcion);
 
@@ -136,7 +141,7 @@ public class CitasController(CitaService citaService, BarberoService barberoServ
         if (await BarberoDelUsuario() is not { } barberoId)
             return NotFound("Tu usuario no tiene un perfil de barbero.");
 
-        var result = await citaService.CambiarEstadoPorBarbero(id, barberoId, cambio.EstadoCitaId);
+        var result = await citaOperations.CambiarEstadoPorBarbero(id, barberoId, cambio.EstadoCitaId);
 
         if (result.IsFailure)
             return BadRequest(result.Error);
