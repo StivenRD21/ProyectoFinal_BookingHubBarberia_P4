@@ -60,12 +60,13 @@ public partial class HorariosControl : UserControl
                 await CargarLibres();
         };
         _barbero.SelectedIndexChanged += async (_, _) => await CargarSemana();
-        _guardarSemana.Click += async (_, _) => await GuardarSemana();
-        _porDefecto.Click += (_, _) => LlenarSemana([]);
         _diaCompleto.CheckedChanged += (_, _) => AjustarFormatoFechas();
-        _agregar.Click += async (_, _) => await AgregarLibre();
-        _eliminar.Click += async (_, _) => await EliminarLibre();
     }
+
+    private async void _guardarSemana_Click(object? sender, EventArgs e) => await GuardarSemana();
+    private void _porDefecto_Click(object? sender, EventArgs e) => LlenarSemana([]);
+    private async void _agregar_Click(object? sender, EventArgs e) => await AgregarLibre();
+    private async void _eliminar_Click(object? sender, EventArgs e) => await EliminarLibre();
 
     private async Task Inicializar()
     {

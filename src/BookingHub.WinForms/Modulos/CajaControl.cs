@@ -36,11 +36,12 @@ public partial class CajaControl : UserControl
         reloj.Start();
         Disposed += (_, _) => reloj.Dispose();
         _fecha.ValueChanged += async (_, _) => await Cargar();
-        _anular.Click += async (_, _) => await Anular();
-        _exportar.Click += (_, _) => ExportarExcel();
-        _cargar.Click += async (_, _) => await Cargar();
-        _imprimir.Click += (_, _) => ImprimirCierre();
     }
+
+    private async void _cargar_Click(object? sender, EventArgs e) => await Cargar();
+    private void _imprimir_Click(object? sender, EventArgs e) => ImprimirCierre();
+    private async void _anular_Click(object? sender, EventArgs e) => await Anular();
+    private void _exportar_Click(object? sender, EventArgs e) => ExportarExcel();
 
     private async Task Cargar(bool silencioso = false)
     {

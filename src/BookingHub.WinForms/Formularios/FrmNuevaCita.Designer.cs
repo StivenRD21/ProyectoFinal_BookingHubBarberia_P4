@@ -133,6 +133,7 @@ partial class FrmNuevaCita
         _guardar.AutoSize = true;
         _guardar.MinimumSize = new Size(0, 34);
         _guardar.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point);
+        _guardar.Click += _guardar_Click;
         _cancelar.Name = "_cancelar";
         _cancelar.Text = "Cancelar";
         _cancelar.AutoSize = true;

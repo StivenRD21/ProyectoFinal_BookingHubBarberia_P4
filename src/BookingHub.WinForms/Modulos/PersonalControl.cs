@@ -27,10 +27,11 @@ public partial class PersonalControl : UserControl
         Load += async (_, _) => await Inicializar();
         _grilla.SelectionChanged += (_, _) => Editar();
         _rol.SelectedIndexChanged += (_, _) => _grupoBarbero.Visible = EsRolBarbero();
-        _color.Click += (_, _) => ElegirColor();
-        _nuevo.Click += (_, _) => Limpiar();
-        _guardar.Click += async (_, _) => await Guardar();
     }
+
+    private void _color_Click(object? sender, EventArgs e) => ElegirColor();
+    private void _nuevo_Click(object? sender, EventArgs e) => Limpiar();
+    private async void _guardar_Click(object? sender, EventArgs e) => await Guardar();
 
     private async Task Inicializar()
     {

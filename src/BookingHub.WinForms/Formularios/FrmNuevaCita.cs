@@ -55,8 +55,9 @@ public partial class FrmNuevaCita : Form
             _horaLibre.Enabled = !_otraHora.Checked;
             ActualizarResumen();
         };
-        _guardar.Click += async (_, _) => await Guardar();
     }
+
+    private async void _guardar_Click(object? sender, EventArgs e) => await Guardar();
 
     private async Task Cargar()
     {

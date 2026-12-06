@@ -33,20 +33,24 @@ public partial class ReportesControl : UserControl
             if (Visible && IsHandleCreated)
                 await Generar();
         };
-        _generar.Click += async (_, _) => await Generar();
-        _hoyBoton.Click += async (_, _) =>
-        {
-            _desde.Value = _hasta.Value = DateTime.Today;
-            await Generar();
-        };
-        _mes.Click += async (_, _) =>
-        {
-            _desde.Value = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1, 0, 0, 0, DateTimeKind.Local);
-            _hasta.Value = DateTime.Today;
-            await Generar();
-        };
-        _exportar.Click += (_, _) => ExportarExcel();
     }
+
+    private async void _generar_Click(object? sender, EventArgs e) => await Generar();
+
+    private async void _hoyBoton_Click(object? sender, EventArgs e)
+    {
+        _desde.Value = _hasta.Value = DateTime.Today;
+        await Generar();
+    }
+
+    private async void _mes_Click(object? sender, EventArgs e)
+    {
+        _desde.Value = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1, 0, 0, 0, DateTimeKind.Local);
+        _hasta.Value = DateTime.Today;
+        await Generar();
+    }
+
+    private void _exportar_Click(object? sender, EventArgs e) => ExportarExcel();
 
     private static Label Tarjeta() => new()
     {
