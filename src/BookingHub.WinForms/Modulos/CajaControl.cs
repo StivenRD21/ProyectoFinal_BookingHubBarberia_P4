@@ -4,46 +4,23 @@ using BookingHub.WinForms.Models;
 
 namespace BookingHub.WinForms.Modulos;
 
-public class CajaControl : UserControl
+public partial class CajaControl : UserControl
 {
-    private readonly Apis _apis;
-    private readonly DateTimePicker _fecha = new() { Format = DateTimePickerFormat.Short, Width = 130 };
-    private readonly DataGridView _pagos = Ui.Grilla();
-    private readonly DataGridView _porMetodo = Ui.Grilla();
-    private readonly Label _totales = new() { AutoSize = true, Font = Ui.Destacado, Dock = DockStyle.Bottom, Padding = new Padding(0, 10, 0, 0) };
+    private Apis _apis = null!;
     private List<PagoDto> _lista = [];
 
     private sealed record FilaPago(int Id, string Hora, string Cliente, string Barbero, string Metodo, decimal Monto, decimal Propina, string Referencia);
 
     private sealed record FilaMetodo(string Metodo, int Cobros, decimal Total);
 
-    public CajaControl(Apis apis)
+    public CajaControl()
+    {
+        InitializeComponent();
+    }
+
+    public CajaControl(Apis apis) : this()
     {
         _apis = apis;
-        var cargar = Ui.Boton("Cargar");
-        var imprimir = Ui.Boton("Imprimir cierre de caja", primario: true);
-
-        // Dos tarjetas de vidrio: cobros del día (65 %) y resumen por método de pago (35 %).
-        var division = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1 };
-        division.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 65f));
-        division.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 35f));
-        division.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
-        var tarjetaPagos = Ui.EnVidrio(_pagos);
-        tarjetaPagos.Margin = new Padding(0, 0, 8, 0);
-        var tarjetaMetodos = Ui.EnVidrio(_porMetodo);
-        tarjetaMetodos.Margin = new Padding(8, 0, 0, 0);
-        division.Controls.Add(tarjetaPagos, 0, 0);
-        division.Controls.Add(tarjetaMetodos, 1, 0);
-
-        Controls.Add(division);
-        Controls.Add(_totales);
-        var anular = Ui.Boton("Anular cobro");
-        anular.Click += async (_, _) => await Anular();
-        var exportar = Ui.Boton("Exportar a Excel");
-        exportar.Click += (_, _) => ExportarExcel();
-        Controls.Add(Ui.Barra(Ui.Etiqueta("Fecha"), _fecha, cargar, imprimir, anular, exportar));
-        Controls.Add(Ui.TituloModulo("Caja y cierre del día"));
-
         Load += async (_, _) => await Cargar();
         var reloj = new System.Windows.Forms.Timer { Interval = 30_000 };
         reloj.Tick += async (_, _) =>
@@ -59,8 +36,10 @@ public class CajaControl : UserControl
         reloj.Start();
         Disposed += (_, _) => reloj.Dispose();
         _fecha.ValueChanged += async (_, _) => await Cargar();
-        cargar.Click += async (_, _) => await Cargar();
-        imprimir.Click += (_, _) => ImprimirCierre();
+        _anular.Click += async (_, _) => await Anular();
+        _exportar.Click += (_, _) => ExportarExcel();
+        _cargar.Click += async (_, _) => await Cargar();
+        _imprimir.Click += (_, _) => ImprimirCierre();
     }
 
     private async Task Cargar(bool silencioso = false)

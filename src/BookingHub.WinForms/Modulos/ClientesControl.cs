@@ -7,20 +7,9 @@ namespace BookingHub.WinForms.Modulos;
 /// Ficha de clientes: buscar, corregir datos e historial de citas.
 /// El teléfono es lo que el cliente usa para ver y reservar citas en la web, por eso se puede corregir aquí.
 /// </summary>
-public class ClientesControl : UserControl
+public partial class ClientesControl : UserControl
 {
-    private readonly Apis _apis;
-    private readonly DataGridView _grilla = Ui.Grilla();
-    private readonly DataGridView _historial = Ui.Grilla();
-    private readonly TextBox _buscar = new() { Width = 260, PlaceholderText = "Buscar por nombre, teléfono o número" };
-    private readonly CheckBox _inactivos = new() { Text = "Mostrar inactivos", AutoSize = true };
-    private readonly TextBox _nombre = new() { MaxLength = 200 };
-    private readonly TextBox _telefono = new() { MaxLength = 20 };
-    private readonly TextBox _email = new() { MaxLength = 255 };
-    private readonly TextBox _notas = new() { Multiline = true, Height = 54, MaxLength = 500 };
-    private readonly CheckBox _activo = new() { Text = "Activo", AutoSize = true, Checked = true };
-    private readonly Label _modo = new() { AutoSize = true, Font = Ui.Destacado, Padding = new Padding(0, 0, 0, 6) };
-    private readonly Label _resumen = new() { AutoSize = true, ForeColor = Ui.TextoSuave, MaximumSize = new Size(440, 0), Padding = new Padding(0, 0, 0, 6) };
+    private Apis _apis = null!;
     private List<ClienteDto> _clientes = [];
     private int _clienteId;
     private int _consultaHistorial;
@@ -29,46 +18,14 @@ public class ClientesControl : UserControl
 
     private sealed record FilaHistorial(string Fecha, string Servicios, string Estado, decimal Total);
 
-    public ClientesControl(Apis apis)
+    public ClientesControl()
+    {
+        InitializeComponent();
+    }
+
+    public ClientesControl(Apis apis) : this()
     {
         _apis = apis;
-
-        var nuevo = Ui.Boton("Nuevo");
-        var guardar = Ui.Boton("Guardar", primario: true);
-        var formulario = Ui.Formulario(
-            ("Nombre", _nombre),
-            ("Teléfono", _telefono),
-            ("Correo", _email),
-            ("Notas", _notas),
-            ("", _activo));
-
-        var columnaFormulario = Ui.Columna(_modo, formulario, Ui.Barra(nuevo, guardar));
-        var tarjetaFormulario = Ui.EnVidrio(columnaFormulario, llenar: false);
-        tarjetaFormulario.Dock = DockStyle.Top;
-        tarjetaFormulario.AutoScroll = false;
-        // Alto justo del formulario: así el historial de abajo aprovecha el resto.
-        tarjetaFormulario.Layout += (_, _) =>
-        {
-            var alto = columnaFormulario.Height + tarjetaFormulario.Padding.Vertical;
-            if (tarjetaFormulario.Height != alto)
-                tarjetaFormulario.Height = alto;
-        };
-
-        var tituloHistorial = new Label { Text = "Historial de citas", Font = Ui.Destacado, AutoSize = true, Dock = DockStyle.Top, Padding = new Padding(0, 14, 0, 4) };
-        _resumen.Dock = DockStyle.Top;
-        var tarjetaHistorial = Ui.EnVidrio(_historial);
-
-        var panelDerecho = new Panel { Dock = DockStyle.Right, Width = 470, Padding = new Padding(16, 0, 0, 0) };
-        panelDerecho.Controls.Add(tarjetaHistorial);
-        panelDerecho.Controls.Add(_resumen);
-        panelDerecho.Controls.Add(tituloHistorial);
-        panelDerecho.Controls.Add(tarjetaFormulario);
-
-        Controls.Add(Ui.EnVidrio(_grilla));
-        Controls.Add(panelDerecho);
-        Controls.Add(Ui.Barra(_buscar, _inactivos));
-        Controls.Add(Ui.TituloModulo("Clientes"));
-
         Load += async (_, _) => await Cargar();
         VisibleChanged += async (_, _) =>
         {
@@ -78,8 +35,8 @@ public class ClientesControl : UserControl
         _buscar.TextChanged += (_, _) => Mostrar();
         _inactivos.CheckedChanged += async (_, _) => await Cargar();
         _grilla.SelectionChanged += async (_, _) => await Editar();
-        nuevo.Click += (_, _) => Limpiar();
-        guardar.Click += async (_, _) => await Guardar();
+        _nuevo.Click += (_, _) => Limpiar();
+        _guardar.Click += async (_, _) => await Guardar();
     }
 
     private async Task Cargar(int? seleccionar = null)

@@ -5,118 +5,32 @@ using System.Globalization;
 namespace BookingHub.WinForms.Modulos;
 
 /// <summary>Horario semanal de cada barbero y días libres (vacaciones, feriados, cierres).</summary>
-public class HorariosControl : UserControl
+public partial class HorariosControl : UserControl
 {
     private static readonly string[] Dias = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
     private static readonly TimeOnly EntradaPorDefecto = new(9, 0);
     private static readonly TimeOnly SalidaPorDefecto = new(18, 0);
 
-    private readonly Apis _apis;
+    private Apis _apis = null!;
 
     // Horario semanal
-    private readonly ComboBox _barbero = Ui.Lista();
-    private readonly DataGridView _semana = Ui.Grilla();
-    private readonly Label _avisoSemana = new() { AutoSize = true, ForeColor = Ui.TextoSuave, MaximumSize = new Size(460, 0) };
 
     // Días libres
-    private readonly DataGridView _libres = Ui.Grilla();
-    private readonly ComboBox _libreBarbero = Ui.Lista();
-    private readonly ComboBox _libreTipo = Ui.Lista();
-    private readonly DateTimePicker _desde = new() { Format = DateTimePickerFormat.Custom, CustomFormat = "dd/MM/yyyy HH:mm" };
-    private readonly DateTimePicker _hasta = new() { Format = DateTimePickerFormat.Custom, CustomFormat = "dd/MM/yyyy HH:mm" };
-    private readonly CheckBox _diaCompleto = new() { Text = "Días completos", AutoSize = true, Checked = true };
-    private readonly TextBox _descripcion = new() { MaxLength = 500 };
 
     private sealed record OpcionBarbero(int? BarberoId, string Nombre);
     private sealed record FilaLibre(int Id, string Barbero, string Tipo, string Desde, string Hasta, string Descripcion);
 
-    public HorariosControl(Apis apis)
+    public HorariosControl()
+    {
+        InitializeComponent();
+    }
+
+    public HorariosControl(Apis apis) : this()
     {
         _apis = apis;
-
-        ConfigurarSemana();
-
-        var guardarSemana = Ui.Boton("Guardar horario", primario: true);
-        var porDefecto = Ui.Boton("Usar horario por defecto");
-        var panelSemana = new Panel { Dock = DockStyle.Fill, Padding = new Padding(0, 0, 16, 0) };
-        panelSemana.Controls.Add(Ui.EnVidrio(_semana));
-        panelSemana.Controls.Add(Ui.Columna(
-            Ui.Barra(Ui.Etiqueta("Barbero"), _barbero),
-            _avisoSemana));
-        panelSemana.Controls.Add(Ui.Barra(guardarSemana, porDefecto));
-        panelSemana.Controls[^1].Dock = DockStyle.Bottom;
-        panelSemana.Controls.Add(Subtitulo("Horario semanal"));
-        _barbero.Width = 260;
-
-        var agregar = Ui.Boton("Agregar día libre", primario: true);
-        var eliminar = Ui.Boton("Eliminar seleccionado");
-        var formularioLibre = Ui.Formulario(
-            ("Barbero", _libreBarbero),
-            ("Tipo", _libreTipo),
-            ("", _diaCompleto),
-            ("Desde", _desde),
-            ("Hasta", _hasta),
-            ("Motivo", _descripcion));
-        var panelLibres = new Panel { Dock = DockStyle.Fill, Padding = new Padding(16, 0, 0, 0) };
-        panelLibres.Controls.Add(Ui.EnVidrio(_libres));
-        panelLibres.Controls.Add(Ui.Columna(formularioLibre, Ui.Barra(agregar, eliminar)));
-        panelLibres.Controls.Add(Subtitulo("Días libres y cierres"));
-
-        var columnas = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2 };
-        columnas.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50f));
-        columnas.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50f));
-        columnas.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
-        columnas.Controls.Add(panelSemana, 0, 0);
-        columnas.Controls.Add(panelLibres, 1, 0);
-
-        Controls.Add(columnas);
-        Controls.Add(Ui.TituloModulo("Horarios y días libres"));
-
         _desde.Value = DateTime.Today.AddDays(1);
         _hasta.Value = DateTime.Today.AddDays(1);
         AjustarFormatoFechas();
-
-        Load += async (_, _) => await Inicializar();
-        VisibleChanged += async (_, _) =>
-        {
-            if (Visible && _barbero.Items.Count > 0)
-                await CargarLibres();
-        };
-        _barbero.SelectedIndexChanged += async (_, _) => await CargarSemana();
-        guardarSemana.Click += async (_, _) => await GuardarSemana();
-        porDefecto.Click += (_, _) => LlenarSemana([]);
-        _diaCompleto.CheckedChanged += (_, _) => AjustarFormatoFechas();
-        agregar.Click += async (_, _) => await AgregarLibre();
-        eliminar.Click += async (_, _) => await EliminarLibre();
-    }
-
-    private static Label Subtitulo(string texto) => new()
-    {
-        Text = texto,
-        Font = Ui.Destacado,
-        ForeColor = Ui.Tinta,
-        AutoSize = true,
-        Dock = DockStyle.Top,
-        Padding = new Padding(0, 0, 0, 8)
-    };
-
-    private void ConfigurarSemana()
-    {
-        _semana.ReadOnly = false;
-        _semana.AutoGenerateColumns = false;
-        _semana.SelectionMode = DataGridViewSelectionMode.CellSelect;
-        _semana.EditMode = DataGridViewEditMode.EditOnEnter;
-        _semana.Columns.Add(new DataGridViewTextBoxColumn { Name = "Dia", HeaderText = "Día", ReadOnly = true });
-        _semana.Columns.Add(new DataGridViewCheckBoxColumn { Name = "Trabaja", HeaderText = "Trabaja", FillWeight = 60 });
-        _semana.Columns.Add(new DataGridViewTextBoxColumn { Name = "Entrada", HeaderText = "Entrada (HH:mm)" });
-        _semana.Columns.Add(new DataGridViewTextBoxColumn { Name = "Salida", HeaderText = "Salida (HH:mm)" });
-
-        // Lunes primero, domingo al final, como se lee una semana de trabajo.
-        foreach (var dia in new[] { 1, 2, 3, 4, 5, 6, 0 })
-        {
-            var fila = _semana.Rows[_semana.Rows.Add(Dias[dia], false, "", "")];
-            fila.Tag = (byte)dia;
-        }
 
         _semana.CurrentCellDirtyStateChanged += (_, _) =>
         {
@@ -134,7 +48,29 @@ public class HorariosControl : UserControl
                 fila.Cells["Salida"].Value = SalidaPorDefecto.ToString("HH:mm");
             }
         };
+        Load += async (_, _) => await Inicializar();
+        VisibleChanged += async (_, _) =>
+        {
+            if (Visible && _barbero.Items.Count > 0)
+                await CargarLibres();
+        };
+        _barbero.SelectedIndexChanged += async (_, _) => await CargarSemana();
+        _guardarSemana.Click += async (_, _) => await GuardarSemana();
+        _porDefecto.Click += (_, _) => LlenarSemana([]);
+        _diaCompleto.CheckedChanged += (_, _) => AjustarFormatoFechas();
+        _agregar.Click += async (_, _) => await AgregarLibre();
+        _eliminar.Click += async (_, _) => await EliminarLibre();
     }
+
+    private static Label Subtitulo(string texto) => new()
+    {
+        Text = texto,
+        Font = Ui.Destacado,
+        ForeColor = Ui.Tinta,
+        AutoSize = true,
+        Dock = DockStyle.Top,
+        Padding = new Padding(0, 0, 0, 8)
+    };
 
     private async Task Inicializar()
     {

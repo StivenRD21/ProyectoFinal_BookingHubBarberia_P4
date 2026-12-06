@@ -4,14 +4,9 @@ using BookingHub.WinForms.Models;
 
 namespace BookingHub.WinForms.Modulos;
 
-public class AgendaControl : UserControl
+public partial class AgendaControl : UserControl
 {
-    private readonly Apis _apis;
-    private readonly DateTimePicker _fecha = new() { Format = DateTimePickerFormat.Short, Width = 130 };
-    private readonly ComboBox _barbero = Ui.Lista();
-    private readonly ComboBox _estado = Ui.Lista();
-    private readonly DataGridView _grilla = Ui.Grilla();
-    private readonly Label _resumen = new() { AutoSize = true, ForeColor = Ui.TextoSuave, Dock = DockStyle.Bottom, Padding = new Padding(0, 8, 0, 0) };
+    private Apis _apis = null!;
     private List<CitaDto> _citas = [];
     private bool _cargado;
 
@@ -21,38 +16,23 @@ public class AgendaControl : UserControl
     private readonly System.Windows.Forms.Timer _reloj = new() { Interval = 30_000 };
     private bool _cargando;
 
-    public AgendaControl(Apis apis)
+    public AgendaControl()
+    {
+        InitializeComponent();
+    }
+
+    public AgendaControl(Apis apis) : this()
     {
         _apis = apis;
-        _barbero.Width = 200;
-        _estado.Width = 160;
-
-        var actualizar = Ui.Boton("Actualizar");
-        var cambiarEstado = Ui.Boton("Cambiar estado");
-        var nueva = Ui.Boton("Nueva cita / walk-in");
-        var cobrar = Ui.Boton("Cobrar", primario: true);
-        var eliminar = Ui.Boton("Eliminar");
-        var reprogramar = Ui.Boton("Reprogramar");
-
-        var filtros = Ui.Barra(Ui.Etiqueta("Fecha"), _fecha, Ui.Etiqueta("Barbero"), _barbero, actualizar);
-        var acciones = Ui.Barra(nueva, cobrar, reprogramar, Ui.Etiqueta("Estado"), _estado, cambiarEstado, eliminar);
-        acciones.Dock = DockStyle.Bottom;
-
-        Controls.Add(Ui.EnVidrio(_grilla));
-        Controls.Add(acciones);
-        Controls.Add(_resumen);
-        Controls.Add(filtros);
-        Controls.Add(Ui.TituloModulo("Agenda del día"));
-
         Load += async (_, _) => await Inicializar();
         _fecha.ValueChanged += async (_, _) => await Cargar();
         _barbero.SelectionChangeCommitted += async (_, _) => await Cargar();
-        actualizar.Click += async (_, _) => await Cargar();
-        cambiarEstado.Click += async (_, _) => await CambiarEstado();
-        nueva.Click += async (_, _) => await NuevaCita();
-        cobrar.Click += async (_, _) => await Cobrar();
-        eliminar.Click += async (_, _) => await Eliminar();
-        reprogramar.Click += async (_, _) => await Reprogramar();
+        _actualizar.Click += async (_, _) => await Cargar();
+        _cambiarEstado.Click += async (_, _) => await CambiarEstado();
+        _nueva.Click += async (_, _) => await NuevaCita();
+        _cobrar.Click += async (_, _) => await Cobrar();
+        _eliminar.Click += async (_, _) => await Eliminar();
+        _reprogramar.Click += async (_, _) => await Reprogramar();
         _grilla.CellDoubleClick += async (_, e) => { if (e.RowIndex >= 0) await Cobrar(); };
         _grilla.CellFormatting += ColorearEstado;
         _grilla.SelectionChanged += (_, _) => SincronizarEstado();
@@ -295,9 +275,9 @@ public class AgendaControl : UserControl
         {
             var colorCobro = (e.Value as string) switch
             {
-                "Cobrada" => Color.FromArgb(46, 125, 80),
+                "Cobrada" => SystemColors.HotTrack,
                 "" or null => e.CellStyle.ForeColor,
-                _ => Color.FromArgb(176, 122, 20)
+                _ => SystemColors.ControlText
             };
             e.CellStyle.ForeColor = colorCobro;
             e.CellStyle.SelectionForeColor = colorCobro;
@@ -308,11 +288,8 @@ public class AgendaControl : UserControl
 
         var color = (e.Value as string) switch
         {
-            "Pendiente" => Color.FromArgb(176, 122, 20),
-            "Confirmada" => Color.FromArgb(37, 99, 160),
-            "EnProceso" => Color.FromArgb(109, 76, 160),
-            "Completada" => Color.FromArgb(46, 125, 80),
-            "Cancelada" or "NoShow" => Color.FromArgb(180, 60, 60),
+            "Pendiente" or "Confirmada" or "EnProceso" or "Completada" => SystemColors.HotTrack,
+            "Cancelada" or "NoShow" => SystemColors.GrayText,
             _ => e.CellStyle.ForeColor
         };
         e.CellStyle.ForeColor = color;

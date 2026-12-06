@@ -3,58 +3,21 @@ using BookingHub.WinForms.Modulos;
 
 namespace BookingHub.WinForms.Formularios;
 
-public class FrmPrincipal : Form
+public partial class FrmPrincipal : Form
 {
-    private readonly Panel _contenido = new() { Dock = DockStyle.Fill, Padding = new Padding(32, 24, 32, 24), BackColor = Color.Transparent };
-    private readonly FondoVidrio _fondo = new();
-    private readonly FlowLayoutPanel _menu = new()
-    {
-        AutoSize = true,
-        AutoSizeMode = AutoSizeMode.GrowAndShrink,
-        WrapContents = false,
-        Margin = Padding.Empty,
-        Padding = Padding.Empty
-    };
     private readonly List<(Button Boton, UserControl Modulo)> _secciones = [];
 
     public bool CerroSesion { get; private set; }
 
-    public FrmPrincipal(Apis apis, Sesion sesion)
+    public FrmPrincipal()
     {
-        Text = $"{Ui.Marca} · Recepción y caja";
-        Icon = Ui.Icono();
-        Font = Ui.Fuente;
-        StartPosition = FormStartPosition.CenterScreen;
-        Size = new Size(1200, 780);
-        MinimumSize = new Size(960, 620);
-        BackColor = Ui.Fondo;
-        DoubleBuffered = true;
-        Ui.EfectoVentana(this);
+        InitializeComponent();
+    }
 
-        // El vidrio del encabezado lo pinta la ventana (OnPaintBackground); aquí lo demás es transparente
-        // para que el blanco translúcido no se aplique dos veces sobre el menú y el usuario.
-        var encabezado = new Panel { Dock = DockStyle.Top, Height = AltoEncabezado, BackColor = Color.Transparent };
-        var linea = new Panel { Dock = DockStyle.Top, Height = 1, BackColor = Color.Transparent };
-
-        var logo = Ui.Logo(30);
-        logo.Location = new Point(28, 17);
-        var marca = new Label
-        {
-            Text = Ui.Marca,
-            Font = Ui.Destacado,
-            ForeColor = Ui.Tinta,
-            AutoSize = true,
-            Location = new Point(66, 20)
-        };
-
-        var usuario = new Label
-        {
-            Text = $"{sesion.Actual!.Nombre} · {sesion.Actual.Rol}",
-            ForeColor = Ui.TextoSuave,
-            AutoSize = true
-        };
-        var cerrarSesion = Ui.Enlace("Cerrar sesión");
-        cerrarSesion.Click += (_, _) =>
+    public FrmPrincipal(Apis apis, Sesion sesion) : this()
+    {
+        _usuario.Text = $"{sesion.Actual!.Nombre} · {sesion.Actual.Rol}";
+        _cerrarSesion.Click += (_, _) =>
         {
             CerroSesion = true;
             Close();
@@ -71,25 +34,19 @@ public class FrmPrincipal : Form
             AgregarSeccion("Reportes", new ReportesControl(apis));
         }
 
-        encabezado.Controls.AddRange(logo, marca, _menu, usuario, cerrarSesion);
-        // Si heredan el blanco semitransparente del encabezado, se ve un recuadro doble.
-        foreach (Control hijo in encabezado.Controls)
-            hijo.BackColor = Color.Transparent;
-        encabezado.Resize += (_, _) =>
-        {
-            _menu.Location = new Point(Math.Max(marca.Right + 28, 190), 0);
-            cerrarSesion.Location = new Point(encabezado.Width - cerrarSesion.Width - 24, (encabezado.Height - cerrarSesion.Height) / 2);
-            usuario.Location = new Point(cerrarSesion.Left - usuario.Width - 8, (encabezado.Height - usuario.Height) / 2);
-            // Con muchos módulos el menú puede llegar hasta el nombre: se oculta el nombre, nunca "Cerrar sesión".
-            usuario.Visible = usuario.Left > _menu.Right + 8;
-        };
-
-        Controls.Add(_contenido);
-        Controls.Add(linea);
-        Controls.Add(encabezado);
+        _encabezado.Resize += (_, _) => AcomodarEncabezado();
+        AcomodarEncabezado();
 
         Mostrar(0);
         VigilarSesion(sesion);
+    }
+
+    private void AcomodarEncabezado()
+    {
+        _menu.Location = new Point(Math.Max(_marca.Right + 28, 190), 0);
+        _cerrarSesion.Location = new Point(_encabezado.Width - _cerrarSesion.Width - 24, (_encabezado.Height - _cerrarSesion.Height) / 2);
+        _usuario.Location = new Point(_cerrarSesion.Left - _usuario.Width - 8, (_encabezado.Height - _usuario.Height) / 2);
+        _usuario.Visible = _usuario.Left > _menu.Right + 8;
     }
 
     /// <summary>
@@ -139,36 +96,17 @@ public class FrmPrincipal : Form
     private void AgregarSeccion(string titulo, UserControl modulo)
     {
         var indice = _secciones.Count;
-        var boton = new BotonMenu
-        {
-            Text = titulo,
-            AutoSize = true,
-            AutoSizeMode = AutoSizeMode.GrowAndShrink,
-            Height = 64,
-            MinimumSize = new Size(0, 64),
-            Padding = new Padding(11, 0, 11, 0),
-            Margin = Padding.Empty,
-            FlatStyle = FlatStyle.Flat,
-            BackColor = Color.Transparent,
-            ForeColor = Ui.TextoSuave,
-            Cursor = Cursors.Hand,
-            TabStop = false
-        };
-        boton.FlatAppearance.BorderSize = 0;
-        boton.FlatAppearance.MouseOverBackColor = Ui.VidrioHover;
-        boton.FlatAppearance.MouseDownBackColor = Ui.VidrioHover;
-        boton.Paint += (_, e) =>
-        {
-            if (_secciones.Count > indice && _secciones[indice].Modulo.Visible)
-            {
-                using var pincel = new SolidBrush(Ui.Acento);
-                e.Graphics.FillRectangle(pincel, 11, boton.Height - 3, boton.Width - 22, 3);
-            }
-        };
+        var boton = Ui.Boton(titulo);
+        boton.AutoSize = true;
+        boton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        boton.Height = 64;
+        boton.MinimumSize = new Size(0, 64);
+        boton.Padding = new Padding(11, 0, 11, 0);
+        boton.Margin = Padding.Empty;
         boton.Click += (_, _) => Mostrar(indice);
 
         modulo.Dock = DockStyle.Fill;
-        modulo.BackColor = Color.Transparent;
+        modulo.BackColor = SystemColors.Control;
         modulo.Visible = false;
         _contenido.Controls.Add(modulo);
         _menu.Controls.Add(boton);
@@ -182,45 +120,10 @@ public class FrmPrincipal : Form
             var (boton, modulo) = _secciones[i];
             var activo = i == indice;
             modulo.Visible = activo;
-            boton.ForeColor = activo ? Ui.Tinta : Ui.TextoSuave;
-            boton.Invalidate();
+            boton.ForeColor = activo ? SystemColors.HotTrack : SystemColors.ControlText;
+            boton.Font = activo ? Ui.Destacado : Ui.Fuente;
         }
     }
 
     private const int AltoEncabezado = 64;
-
-    protected override void OnPaintBackground(PaintEventArgs e)
-    {
-        _fondo.Pintar(e.Graphics, ClientRectangle);
-
-        using var vidrio = new SolidBrush(Color.FromArgb(140, 255, 255, 255));
-        e.Graphics.FillRectangle(vidrio, 0, 0, ClientSize.Width, AltoEncabezado);
-        using var linea = new Pen(Ui.VidrioBorde);
-        e.Graphics.DrawLine(linea, 0, AltoEncabezado, ClientSize.Width, AltoEncabezado);
-    }
-
-    protected override void OnResize(EventArgs e)
-    {
-        base.OnResize(e);
-        Invalidate();
-    }
-
-    // Sin WS_EX_COMPOSITED: junto con los TextBox que tienen PlaceholderText provocaba un ciclo
-    // de repintado infinito (el módulo Personal parpadeaba). Los paneles ya usan doble búfer.
-
-    protected override void Dispose(bool disposing)
-    {
-        if (disposing)
-            _fondo.Dispose();
-        base.Dispose(disposing);
-    }
-
-    private sealed class BotonMenu : Button
-    {
-        public BotonMenu() => SetStyle(ControlStyles.Selectable, false);
-
-        protected override bool ShowFocusCues => false;
-
-        public override void NotifyDefault(bool value) => base.NotifyDefault(false);
-    }
 }

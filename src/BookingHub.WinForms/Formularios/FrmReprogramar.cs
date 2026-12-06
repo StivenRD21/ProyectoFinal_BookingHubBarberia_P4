@@ -4,74 +4,30 @@ using BookingHub.WinForms.Models;
 namespace BookingHub.WinForms.Formularios;
 
 /// <summary>Mueve una cita a otro día, hora o barbero. Mantiene los servicios, el total y el estado.</summary>
-public class FrmReprogramar : Form
+public partial class FrmReprogramar : Form
 {
-    private readonly Apis _apis;
+    private Apis _apis = null!;
     private readonly CitaDto _cita;
     private readonly int _duracionMin;
-    private readonly ComboBox _barbero = Ui.Lista();
-    private readonly DateTimePicker _fecha = new() { Format = DateTimePickerFormat.Short };
-    private readonly ComboBox _horaLibre = Ui.Lista();
-    private readonly Label _infoHoras = new() { AutoSize = true, ForeColor = Ui.TextoSuave };
-    private readonly CheckBox _otraHora = new() { Text = "Usar otra hora", AutoSize = true };
-    private readonly DateTimePicker _horaManual = new() { Format = DateTimePickerFormat.Custom, CustomFormat = "HH:mm", ShowUpDown = true, Enabled = false };
-    private readonly Label _resumen = new() { AutoSize = true, ForeColor = Ui.TextoSuave };
-    private readonly Button _guardar = Ui.Boton("Reprogramar", primario: true);
     private bool _cargado;
     private int _consulta;
 
     private sealed record OpcionHora(DateTime Inicio, string Texto);
 
-    public FrmReprogramar(Apis apis, CitaDto cita)
+    public FrmReprogramar()
+    {
+        _cita = null!;
+        InitializeComponent();
+    }
+
+    public FrmReprogramar(Apis apis, CitaDto cita) : this()
     {
         _apis = apis;
         _cita = cita;
         _duracionMin = Math.Max(5, (int)(cita.FechaFin - cita.FechaInicio).TotalMinutes);
-
-        Text = "Reprogramar cita";
-        Font = Ui.Fuente;
-        StartPosition = FormStartPosition.CenterParent;
-        FormBorderStyle = FormBorderStyle.FixedDialog;
-        MaximizeBox = false;
-        MinimizeBox = false;
-        ClientSize = new Size(500, 420);
-        BackColor = Ui.Superficie;
-        Icon = Ui.Icono();
-        Ui.EfectoVentana(this);
-        AcceptButton = _guardar;
-
+        _actual.Text = $"{cita.ClienteNombre}\nAhora: {cita.FechaInicio:dd/MM/yyyy HH:mm} - {cita.FechaFin:HH:mm} con {cita.BarberoNombre} ({_duracionMin} min)";
         _fecha.Value = cita.FechaInicio.Date < DateTime.Today ? DateTime.Today : cita.FechaInicio.Date;
         _horaManual.Value = DateTime.Today.Add(cita.FechaInicio.TimeOfDay);
-
-        var actual = new Label
-        {
-            Text = $"{cita.ClienteNombre}\nAhora: {cita.FechaInicio:dd/MM/yyyy HH:mm} - {cita.FechaFin:HH:mm} con {cita.BarberoNombre} ({_duracionMin} min)",
-            AutoSize = true,
-            Font = Ui.Destacado,
-            Dock = DockStyle.Top,
-            Padding = new Padding(0, 0, 0, 12)
-        };
-
-        var formulario = Ui.Formulario(
-            ("Barbero", _barbero),
-            ("Fecha", _fecha),
-            ("Hora libre", _horaLibre),
-            ("", _infoHoras),
-            ("", _otraHora),
-            ("Otra hora", _horaManual),
-            ("", _resumen));
-
-        var cancelar = Ui.Boton("Cancelar");
-        cancelar.DialogResult = DialogResult.Cancel;
-        CancelButton = cancelar;
-        var botones = Ui.Barra(_guardar, cancelar);
-        botones.Dock = DockStyle.Bottom;
-
-        var contenedor = new Panel { Dock = DockStyle.Fill, Padding = new Padding(20) };
-        contenedor.Controls.Add(formulario);
-        contenedor.Controls.Add(actual);
-        contenedor.Controls.Add(botones);
-        Controls.Add(contenedor);
 
         Load += async (_, _) => await Cargar();
         _barbero.SelectedIndexChanged += async (_, _) => await CargarHoras();
