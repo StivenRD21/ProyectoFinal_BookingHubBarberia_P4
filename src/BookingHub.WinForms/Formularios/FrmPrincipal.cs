@@ -97,6 +97,9 @@ public partial class FrmPrincipal : Form
 
     private void AgregarSeccion(string titulo, UserControl modulo)
     {
+        if (_secciones.Count == 0)
+            _contenido.Controls.Remove(_vistaPrevia);
+
         var indice = _secciones.Count;
         var boton = Ui.Boton(titulo);
         boton.AutoSize = true;

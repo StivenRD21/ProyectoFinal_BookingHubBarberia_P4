@@ -10,6 +10,7 @@ partial class FrmPrincipal
     private Label _usuario = null!;
     private Button _cerrarSesion = null!;
     private Panel _linea = null!;
+    private Label _vistaPrevia = null!;
 
     private void InitializeComponent()
     {
@@ -20,6 +21,14 @@ partial class FrmPrincipal
             Padding = new Padding(32, 24, 32, 24),
             BackColor = SystemColors.Control
         };
+        _vistaPrevia = new Label();
+        _vistaPrevia.Name = "_vistaPrevia";
+        _vistaPrevia.Text = "Los módulos aparecen aquí después de iniciar sesión.";
+        _vistaPrevia.AutoSize = true;
+        _vistaPrevia.ForeColor = SystemColors.GrayText;
+        _vistaPrevia.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point);
+        _vistaPrevia.Location = new Point(32, 32);
+        _contenido.Controls.Add(_vistaPrevia);
         _menu = new FlowLayoutPanel
         {
             Name = "_menu",

@@ -1,4 +1,4 @@
-﻿namespace BookingHub.WinForms.Formularios;
+namespace BookingHub.WinForms.Formularios;
 
 partial class FrmNuevaCita
 {
@@ -71,226 +71,178 @@ partial class FrmNuevaCita
         _formulario = new TableLayoutPanel();
         _botones = new FlowLayoutPanel();
         _contenedor = new Panel();
-        _formulario.SuspendLayout();
-        _botones.SuspendLayout();
-        _contenedor.SuspendLayout();
-        SuspendLayout();
-        //
-        // _cliente
-        //
-        _cliente.Location = new Point(109, 3);
+
         _cliente.Name = "_cliente";
-        _cliente.Size = new Size(88, 23);
-        _cliente.TabIndex = 1;
+        _cliente.DropDownStyle = ComboBoxStyle.DropDownList;
+        _cliente.Dock = DockStyle.Fill;
+        _cliente.Margin = new Padding(0, 4, 0, 4);
         _cliente.SelectedIndexChanged += _cliente_SelectedIndexChanged;
-        //
-        // _clienteNuevo
-        //
-        _clienteNuevo.Location = new Point(109, 32);
         _clienteNuevo.Name = "_clienteNuevo";
-        _clienteNuevo.Size = new Size(88, 24);
-        _clienteNuevo.TabIndex = 3;
-        //
-        // _nombre
-        //
-        _nombre.Location = new Point(109, 62);
+        _clienteNuevo.Text = "Es un cliente nuevo";
+        _clienteNuevo.AutoSize = true;
+        _clienteNuevo.Anchor = AnchorStyles.Left;
         _nombre.Name = "_nombre";
-        _nombre.Size = new Size(88, 23);
-        _nombre.TabIndex = 5;
-        //
-        // _telefono
-        //
-        _telefono.Location = new Point(109, 91);
+        _nombre.Enabled = false;
+        _nombre.Dock = DockStyle.Fill;
         _telefono.Name = "_telefono";
-        _telefono.Size = new Size(88, 23);
-        _telefono.TabIndex = 7;
-        //
-        // _servicio
-        //
-        _servicio.Location = new Point(109, 120);
+        _telefono.Enabled = false;
+        _telefono.Dock = DockStyle.Fill;
         _servicio.Name = "_servicio";
-        _servicio.Size = new Size(88, 94);
-        _servicio.TabIndex = 9;
-        //
-        // _barbero
-        //
-        _barbero.Location = new Point(109, 222);
+        _servicio.CheckOnClick = true;
+        _servicio.IntegralHeight = false;
+        _servicio.Height = 110;
+        _servicio.MinimumSize = new Size(0, 110);
+        _servicio.BorderStyle = BorderStyle.FixedSingle;
+        _servicio.Dock = DockStyle.Fill;
         _barbero.Name = "_barbero";
-        _barbero.Size = new Size(88, 23);
-        _barbero.TabIndex = 11;
-        //
-        // _estado
-        //
-        _estado.Location = new Point(109, 391);
+        _barbero.DropDownStyle = ComboBoxStyle.DropDownList;
+        _barbero.Dock = DockStyle.Fill;
         _estado.Name = "_estado";
-        _estado.Size = new Size(88, 23);
-        _estado.TabIndex = 23;
-        //
-        // _fecha
-        //
-        _fecha.Location = new Point(109, 251);
+        _estado.DropDownStyle = ComboBoxStyle.DropDownList;
+        _estado.Dock = DockStyle.Fill;
         _fecha.Name = "_fecha";
-        _fecha.Size = new Size(88, 23);
-        _fecha.TabIndex = 13;
-        //
-        // _horaLibre
-        //
-        _horaLibre.Location = new Point(109, 280);
+        _fecha.Format = DateTimePickerFormat.Short;
+        _fecha.Dock = DockStyle.Fill;
         _horaLibre.Name = "_horaLibre";
-        _horaLibre.Size = new Size(88, 23);
-        _horaLibre.TabIndex = 15;
-        //
-        // _infoHoras
-        //
-        _infoHoras.Location = new Point(109, 306);
+        _horaLibre.DropDownStyle = ComboBoxStyle.DropDownList;
+        _horaLibre.Dock = DockStyle.Fill;
         _infoHoras.Name = "_infoHoras";
-        _infoHoras.Size = new Size(88, 23);
-        _infoHoras.TabIndex = 17;
-        //
-        // _otraHora
-        //
-        _otraHora.Location = new Point(109, 332);
+        _infoHoras.Text = "Las horas disponibles aparecerán al elegir un barbero y un servicio.";
+        _infoHoras.AutoSize = true;
+        _infoHoras.ForeColor = SystemColors.GrayText;
+        _infoHoras.Anchor = AnchorStyles.Left;
         _otraHora.Name = "_otraHora";
-        _otraHora.Size = new Size(88, 24);
-        _otraHora.TabIndex = 19;
-        //
-        // _horaManual
-        //
-        _horaManual.Location = new Point(109, 362);
+        _otraHora.Text = "Usar otra hora (cliente sin cita previa)";
+        _otraHora.AutoSize = true;
+        _otraHora.Anchor = AnchorStyles.Left;
         _horaManual.Name = "_horaManual";
-        _horaManual.Size = new Size(88, 23);
-        _horaManual.TabIndex = 21;
-        //
-        // _notas
-        //
-        _notas.Location = new Point(109, 420);
+        _horaManual.Format = DateTimePickerFormat.Custom;
+        _horaManual.CustomFormat = "HH:mm";
+        _horaManual.ShowUpDown = true;
+        _horaManual.Enabled = false;
+        _horaManual.Dock = DockStyle.Fill;
         _notas.Name = "_notas";
-        _notas.Size = new Size(88, 23);
-        _notas.TabIndex = 25;
-        //
-        // _resumen
-        //
-        _resumen.Location = new Point(109, 446);
+        _notas.Dock = DockStyle.Fill;
         _resumen.Name = "_resumen";
-        _resumen.Size = new Size(88, 23);
-        _resumen.TabIndex = 27;
-        //
-        // _guardar
-        //
-        _guardar.Location = new Point(3, 3);
+        _resumen.Text = "Elige un servicio y una hora para ver el resumen.";
+        _resumen.AutoSize = true;
+        _resumen.ForeColor = SystemColors.GrayText;
+        _resumen.Anchor = AnchorStyles.Left;
         _guardar.Name = "_guardar";
-        _guardar.Size = new Size(75, 23);
-        _guardar.TabIndex = 0;
-        //
-        // _cancelar
-        //
-        _cancelar.Location = new Point(84, 3);
+        _guardar.Text = "Guardar cita";
+        _guardar.AutoSize = true;
+        _guardar.MinimumSize = new Size(0, 34);
+        _guardar.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point);
         _cancelar.Name = "_cancelar";
-        _cancelar.Size = new Size(75, 23);
-        _cancelar.TabIndex = 1;
-        //
-        // _clienteEtiqueta
-        //
-        _clienteEtiqueta.Location = new Point(3, 0);
+        _cancelar.Text = "Cancelar";
+        _cancelar.AutoSize = true;
+        _cancelar.MinimumSize = new Size(0, 34);
+        _cancelar.DialogResult = DialogResult.Cancel;
+
         _clienteEtiqueta.Name = "_clienteEtiqueta";
-        _clienteEtiqueta.Size = new Size(100, 23);
-        _clienteEtiqueta.TabIndex = 0;
-        //
-        // _clienteNuevoEtiqueta
-        //
-        _clienteNuevoEtiqueta.Location = new Point(3, 29);
+        _clienteEtiqueta.Text = "Cliente";
+        _clienteEtiqueta.AutoSize = true;
+        _clienteEtiqueta.Anchor = AnchorStyles.Left;
+        _clienteEtiqueta.ForeColor = SystemColors.GrayText;
+        _clienteEtiqueta.Margin = new Padding(0, 8, 12, 4);
         _clienteNuevoEtiqueta.Name = "_clienteNuevoEtiqueta";
-        _clienteNuevoEtiqueta.Size = new Size(100, 23);
-        _clienteNuevoEtiqueta.TabIndex = 2;
-        //
-        // _nombreEtiqueta
-        //
-        _nombreEtiqueta.Location = new Point(3, 59);
+        _clienteNuevoEtiqueta.AutoSize = true;
+        _clienteNuevoEtiqueta.Anchor = AnchorStyles.Left;
+        _clienteNuevoEtiqueta.ForeColor = SystemColors.GrayText;
+        _clienteNuevoEtiqueta.Margin = new Padding(0, 8, 12, 4);
         _nombreEtiqueta.Name = "_nombreEtiqueta";
-        _nombreEtiqueta.Size = new Size(100, 23);
-        _nombreEtiqueta.TabIndex = 4;
-        //
-        // _telefonoEtiqueta
-        //
-        _telefonoEtiqueta.Location = new Point(3, 88);
+        _nombreEtiqueta.Text = "Nombre";
+        _nombreEtiqueta.AutoSize = true;
+        _nombreEtiqueta.Anchor = AnchorStyles.Left;
+        _nombreEtiqueta.ForeColor = SystemColors.GrayText;
+        _nombreEtiqueta.Margin = new Padding(0, 8, 12, 4);
         _telefonoEtiqueta.Name = "_telefonoEtiqueta";
-        _telefonoEtiqueta.Size = new Size(100, 23);
-        _telefonoEtiqueta.TabIndex = 6;
-        //
-        // _servicioEtiqueta
-        //
-        _servicioEtiqueta.Location = new Point(3, 117);
+        _telefonoEtiqueta.Text = "Teléfono";
+        _telefonoEtiqueta.AutoSize = true;
+        _telefonoEtiqueta.Anchor = AnchorStyles.Left;
+        _telefonoEtiqueta.ForeColor = SystemColors.GrayText;
+        _telefonoEtiqueta.Margin = new Padding(0, 8, 12, 4);
         _servicioEtiqueta.Name = "_servicioEtiqueta";
-        _servicioEtiqueta.Size = new Size(100, 23);
-        _servicioEtiqueta.TabIndex = 8;
-        //
-        // _barberoEtiqueta
-        //
-        _barberoEtiqueta.Location = new Point(3, 219);
+        _servicioEtiqueta.Text = "Servicios";
+        _servicioEtiqueta.AutoSize = true;
+        _servicioEtiqueta.Anchor = AnchorStyles.Left;
+        _servicioEtiqueta.ForeColor = SystemColors.GrayText;
+        _servicioEtiqueta.Margin = new Padding(0, 8, 12, 4);
         _barberoEtiqueta.Name = "_barberoEtiqueta";
-        _barberoEtiqueta.Size = new Size(100, 23);
-        _barberoEtiqueta.TabIndex = 10;
-        //
-        // _fechaEtiqueta
-        //
-        _fechaEtiqueta.Location = new Point(3, 248);
+        _barberoEtiqueta.Text = "Barbero";
+        _barberoEtiqueta.AutoSize = true;
+        _barberoEtiqueta.Anchor = AnchorStyles.Left;
+        _barberoEtiqueta.ForeColor = SystemColors.GrayText;
+        _barberoEtiqueta.Margin = new Padding(0, 8, 12, 4);
         _fechaEtiqueta.Name = "_fechaEtiqueta";
-        _fechaEtiqueta.Size = new Size(100, 23);
-        _fechaEtiqueta.TabIndex = 12;
-        //
-        // _horaLibreEtiqueta
-        //
-        _horaLibreEtiqueta.Location = new Point(3, 277);
+        _fechaEtiqueta.Text = "Fecha";
+        _fechaEtiqueta.AutoSize = true;
+        _fechaEtiqueta.Anchor = AnchorStyles.Left;
+        _fechaEtiqueta.ForeColor = SystemColors.GrayText;
+        _fechaEtiqueta.Margin = new Padding(0, 8, 12, 4);
         _horaLibreEtiqueta.Name = "_horaLibreEtiqueta";
-        _horaLibreEtiqueta.Size = new Size(100, 23);
-        _horaLibreEtiqueta.TabIndex = 14;
-        //
-        // _infoHorasEtiqueta
-        //
-        _infoHorasEtiqueta.Location = new Point(3, 306);
+        _horaLibreEtiqueta.Text = "Hora libre";
+        _horaLibreEtiqueta.AutoSize = true;
+        _horaLibreEtiqueta.Anchor = AnchorStyles.Left;
+        _horaLibreEtiqueta.ForeColor = SystemColors.GrayText;
+        _horaLibreEtiqueta.Margin = new Padding(0, 8, 12, 4);
         _infoHorasEtiqueta.Name = "_infoHorasEtiqueta";
-        _infoHorasEtiqueta.Size = new Size(100, 23);
-        _infoHorasEtiqueta.TabIndex = 16;
-        //
-        // _otraHoraEtiqueta
-        //
-        _otraHoraEtiqueta.Location = new Point(3, 329);
+        _infoHorasEtiqueta.AutoSize = true;
+        _infoHorasEtiqueta.Anchor = AnchorStyles.Left;
+        _infoHorasEtiqueta.ForeColor = SystemColors.GrayText;
+        _infoHorasEtiqueta.Margin = new Padding(0, 8, 12, 4);
         _otraHoraEtiqueta.Name = "_otraHoraEtiqueta";
-        _otraHoraEtiqueta.Size = new Size(100, 23);
-        _otraHoraEtiqueta.TabIndex = 18;
-        //
-        // _horaManualEtiqueta
-        //
-        _horaManualEtiqueta.Location = new Point(3, 359);
+        _otraHoraEtiqueta.AutoSize = true;
+        _otraHoraEtiqueta.Anchor = AnchorStyles.Left;
+        _otraHoraEtiqueta.ForeColor = SystemColors.GrayText;
+        _otraHoraEtiqueta.Margin = new Padding(0, 8, 12, 4);
         _horaManualEtiqueta.Name = "_horaManualEtiqueta";
-        _horaManualEtiqueta.Size = new Size(100, 23);
-        _horaManualEtiqueta.TabIndex = 20;
-        //
-        // _estadoEtiqueta
-        //
-        _estadoEtiqueta.Location = new Point(3, 388);
+        _horaManualEtiqueta.Text = "Otra hora";
+        _horaManualEtiqueta.AutoSize = true;
+        _horaManualEtiqueta.Anchor = AnchorStyles.Left;
+        _horaManualEtiqueta.ForeColor = SystemColors.GrayText;
+        _horaManualEtiqueta.Margin = new Padding(0, 8, 12, 4);
         _estadoEtiqueta.Name = "_estadoEtiqueta";
-        _estadoEtiqueta.Size = new Size(100, 23);
-        _estadoEtiqueta.TabIndex = 22;
-        //
-        // _notasEtiqueta
-        //
-        _notasEtiqueta.Location = new Point(3, 417);
+        _estadoEtiqueta.Text = "Estado";
+        _estadoEtiqueta.AutoSize = true;
+        _estadoEtiqueta.Anchor = AnchorStyles.Left;
+        _estadoEtiqueta.ForeColor = SystemColors.GrayText;
+        _estadoEtiqueta.Margin = new Padding(0, 8, 12, 4);
         _notasEtiqueta.Name = "_notasEtiqueta";
-        _notasEtiqueta.Size = new Size(100, 23);
-        _notasEtiqueta.TabIndex = 24;
-        //
-        // _resumenEtiqueta
-        //
-        _resumenEtiqueta.Location = new Point(3, 446);
+        _notasEtiqueta.Text = "Notas";
+        _notasEtiqueta.AutoSize = true;
+        _notasEtiqueta.Anchor = AnchorStyles.Left;
+        _notasEtiqueta.ForeColor = SystemColors.GrayText;
+        _notasEtiqueta.Margin = new Padding(0, 8, 12, 4);
         _resumenEtiqueta.Name = "_resumenEtiqueta";
-        _resumenEtiqueta.Size = new Size(100, 23);
-        _resumenEtiqueta.TabIndex = 26;
-        //
-        // _formulario
-        //
-        _formulario.ColumnStyles.Add(new ColumnStyle());
+        _resumenEtiqueta.AutoSize = true;
+        _resumenEtiqueta.Anchor = AnchorStyles.Left;
+        _resumenEtiqueta.ForeColor = SystemColors.GrayText;
+        _resumenEtiqueta.Margin = new Padding(0, 8, 12, 4);
+
+        _formulario.Name = "_formulario";
+        _formulario.ColumnCount = 2;
+        _formulario.RowCount = 14;
+        _formulario.AutoSize = true;
+        _formulario.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        _formulario.Dock = DockStyle.Top;
+        _formulario.Padding = new Padding(0, 0, 0, 8);
+        _formulario.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         _formulario.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        _formulario.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        _formulario.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        _formulario.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        _formulario.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        _formulario.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        _formulario.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        _formulario.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        _formulario.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        _formulario.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        _formulario.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        _formulario.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        _formulario.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        _formulario.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        _formulario.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         _formulario.Controls.Add(_clienteEtiqueta, 0, 0);
         _formulario.Controls.Add(_cliente, 1, 0);
         _formulario.Controls.Add(_clienteNuevoEtiqueta, 0, 1);
@@ -319,61 +271,35 @@ partial class FrmNuevaCita
         _formulario.Controls.Add(_notas, 1, 12);
         _formulario.Controls.Add(_resumenEtiqueta, 0, 13);
         _formulario.Controls.Add(_resumen, 1, 13);
-        _formulario.Location = new Point(0, 0);
-        _formulario.Name = "_formulario";
-        _formulario.RowStyles.Add(new RowStyle());
-        _formulario.RowStyles.Add(new RowStyle());
-        _formulario.RowStyles.Add(new RowStyle());
-        _formulario.RowStyles.Add(new RowStyle());
-        _formulario.RowStyles.Add(new RowStyle());
-        _formulario.RowStyles.Add(new RowStyle());
-        _formulario.RowStyles.Add(new RowStyle());
-        _formulario.RowStyles.Add(new RowStyle());
-        _formulario.RowStyles.Add(new RowStyle());
-        _formulario.RowStyles.Add(new RowStyle());
-        _formulario.RowStyles.Add(new RowStyle());
-        _formulario.RowStyles.Add(new RowStyle());
-        _formulario.RowStyles.Add(new RowStyle());
-        _formulario.RowStyles.Add(new RowStyle());
-        _formulario.Size = new Size(200, 100);
-        _formulario.TabIndex = 0;
-        //
-        // _botones
-        //
+
+        _botones.Name = "_botones";
+        _botones.Dock = DockStyle.Bottom;
+        _botones.AutoSize = true;
+        _botones.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        _botones.WrapContents = true;
+        _botones.FlowDirection = FlowDirection.LeftToRight;
+        _botones.Padding = new Padding(0, 0, 0, 8);
         _botones.Controls.Add(_guardar);
         _botones.Controls.Add(_cancelar);
-        _botones.Location = new Point(0, 0);
-        _botones.Name = "_botones";
-        _botones.Size = new Size(200, 100);
-        _botones.TabIndex = 1;
-        //
-        // _contenedor
-        //
+        _contenedor.Name = "_contenedor";
+        _contenedor.Dock = DockStyle.Fill;
+        _contenedor.Padding = new Padding(20);
+        _contenedor.AutoScroll = true;
         _contenedor.Controls.Add(_formulario);
         _contenedor.Controls.Add(_botones);
-        _contenedor.Location = new Point(0, 0);
-        _contenedor.Name = "_contenedor";
-        _contenedor.Size = new Size(200, 100);
-        _contenedor.TabIndex = 0;
-        //
-        // FrmNuevaCita
-        //
-        AcceptButton = _guardar;
-        BackColor = SystemColors.Window;
-        CancelButton = _cancelar;
-        ClientSize = new Size(560, 700);
-        Controls.Add(_contenedor);
-        Font = new Font("Segoe UI", 9F);
+
+        SuspendLayout();
+        Text = "Nueva cita";
+        Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
+        StartPosition = FormStartPosition.CenterParent;
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         MinimizeBox = false;
-        Name = "FrmNuevaCita";
-        StartPosition = FormStartPosition.CenterParent;
-        Text = "Nueva cita";
-        _formulario.ResumeLayout(false);
-        _formulario.PerformLayout();
-        _botones.ResumeLayout(false);
-        _contenedor.ResumeLayout(false);
+        ClientSize = new Size(560, 700);
+        BackColor = SystemColors.Window;
+        AcceptButton = _guardar;
+        CancelButton = _cancelar;
+        Controls.Add(_contenedor);
         ResumeLayout(false);
     }
 
