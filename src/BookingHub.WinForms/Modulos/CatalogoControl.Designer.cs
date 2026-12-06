@@ -1,7 +1,13 @@
-namespace BookingHub.WinForms.Modulos;
+﻿namespace BookingHub.WinForms.Modulos;
 
 partial class CatalogoControl
 {
+    private TableLayoutPanel formulario = null!;
+    private FlowLayoutPanel acciones = null!;
+    private Panel panelFormulario = null!;
+    private TableLayoutPanel division = null!;
+    private TableLayoutPanel contenido = null!;
+
     private DataGridView _grilla = null!;
     private TextBox _nombre = null!;
     private TextBox _descripcion = null!;
@@ -47,7 +53,7 @@ partial class CatalogoControl
         _guardar = new Button { Name = "_guardar", Text = "Guardar", AutoSize = true, MinimumSize = new Size(0, 34), Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point) };
         _eliminar = new Button { Name = "_eliminar", Text = "Eliminar", AutoSize = true, MinimumSize = new Size(0, 34) };
 
-        var formulario = new TableLayoutPanel
+        formulario = new TableLayoutPanel
         {
             Name = "formulario",
             ColumnCount = 2,
@@ -72,25 +78,25 @@ partial class CatalogoControl
         formulario.Controls.Add(new Label { AutoSize = true }, 0, 5);
         formulario.Controls.Add(_activo, 1, 5);
 
-        var acciones = new FlowLayoutPanel { Name = "acciones", Dock = DockStyle.Top, AutoSize = true, Padding = new Padding(8) };
+        acciones = new FlowLayoutPanel { Name = "acciones", Dock = DockStyle.Top, AutoSize = true, Padding = new Padding(8) };
         acciones.Controls.Add(_nuevo);
         acciones.Controls.Add(_guardar);
         acciones.Controls.Add(_eliminar);
-        var panelFormulario = new Panel { Name = "panelFormulario", Dock = DockStyle.Fill, AutoScroll = true };
+        panelFormulario = new Panel { Name = "panelFormulario", Dock = DockStyle.Fill, AutoScroll = true };
         panelFormulario.Controls.Add(acciones);
         panelFormulario.Controls.Add(formulario);
         panelFormulario.Controls.Add(_modo);
         _modo.Dock = DockStyle.Top;
         _modo.Padding = new Padding(12, 12, 0, 6);
 
-        var division = new TableLayoutPanel { Name = "division", Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1 };
+        division = new TableLayoutPanel { Name = "division", Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1 };
         division.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 65F));
         division.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 35F));
         division.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
         division.Controls.Add(_grilla, 0, 0);
         division.Controls.Add(panelFormulario, 1, 0);
 
-        var contenido = new TableLayoutPanel { Name = "contenido", Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, Padding = new Padding(16) };
+        contenido = new TableLayoutPanel { Name = "contenido", Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, Padding = new Padding(16) };
         contenido.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         contenido.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         contenido.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));

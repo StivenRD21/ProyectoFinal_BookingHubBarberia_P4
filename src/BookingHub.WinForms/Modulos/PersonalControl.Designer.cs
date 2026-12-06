@@ -1,7 +1,14 @@
-namespace BookingHub.WinForms.Modulos;
+﻿namespace BookingHub.WinForms.Modulos;
 
 partial class PersonalControl
 {
+    private TableLayoutPanel datosBarbero = null!;
+    private TableLayoutPanel formulario = null!;
+    private FlowLayoutPanel acciones = null!;
+    private Panel panelFormulario = null!;
+    private TableLayoutPanel division = null!;
+    private TableLayoutPanel contenido = null!;
+
     private DataGridView _grilla = null!;
     private TextBox _nombre = null!;
     private TextBox _email = null!;
@@ -48,7 +55,7 @@ partial class PersonalControl
         _nuevo = new Button { Name = "_nuevo", Text = "Nuevo", AutoSize = true, MinimumSize = new Size(0, 34) };
         _guardar = new Button { Name = "_guardar", Text = "Guardar", AutoSize = true, MinimumSize = new Size(0, 34), Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point) };
 
-        var datosBarbero = new TableLayoutPanel { Name = "datosBarbero", ColumnCount = 2, RowCount = 4, AutoSize = true, Dock = DockStyle.Top, Padding = new Padding(8) };
+        datosBarbero = new TableLayoutPanel { Name = "datosBarbero", ColumnCount = 2, RowCount = 4, AutoSize = true, Dock = DockStyle.Top, Padding = new Padding(8) };
         datosBarbero.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         datosBarbero.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         datosBarbero.Controls.Add(new Label { Text = "Apodo", AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(0, 8, 12, 4) }, 0, 0);
@@ -61,7 +68,7 @@ partial class PersonalControl
         datosBarbero.Controls.Add(_color, 1, 3);
         _grupoBarbero.Controls.Add(datosBarbero);
 
-        var formulario = new TableLayoutPanel
+        formulario = new TableLayoutPanel
         {
             Name = "formulario",
             ColumnCount = 2,
@@ -85,24 +92,24 @@ partial class PersonalControl
         formulario.Controls.Add(_password, 1, 4);
         formulario.Controls.Add(new Label { AutoSize = true }, 0, 5);
         formulario.Controls.Add(_activo, 1, 5);
-        var acciones = new FlowLayoutPanel { Name = "acciones", Dock = DockStyle.Top, AutoSize = true, Padding = new Padding(8) };
+        acciones = new FlowLayoutPanel { Name = "acciones", Dock = DockStyle.Top, AutoSize = true, Padding = new Padding(8) };
         acciones.Controls.Add(_nuevo);
         acciones.Controls.Add(_guardar);
 
-        var panelFormulario = new Panel { Name = "panelFormulario", Dock = DockStyle.Fill, AutoScroll = true };
+        panelFormulario = new Panel { Name = "panelFormulario", Dock = DockStyle.Fill, AutoScroll = true };
         panelFormulario.Controls.Add(acciones);
         panelFormulario.Controls.Add(_grupoBarbero);
         panelFormulario.Controls.Add(formulario);
         panelFormulario.Controls.Add(_modo);
 
-        var division = new TableLayoutPanel { Name = "division", Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1 };
+        division = new TableLayoutPanel { Name = "division", Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1 };
         division.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 65F));
         division.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 35F));
         division.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
         division.Controls.Add(_grilla, 0, 0);
         division.Controls.Add(panelFormulario, 1, 0);
 
-        var contenido = new TableLayoutPanel { Name = "contenido", Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, Padding = new Padding(16) };
+        contenido = new TableLayoutPanel { Name = "contenido", Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, Padding = new Padding(16) };
         contenido.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         contenido.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         contenido.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));

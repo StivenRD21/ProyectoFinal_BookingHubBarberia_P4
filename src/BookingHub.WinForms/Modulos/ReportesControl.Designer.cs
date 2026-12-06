@@ -1,7 +1,16 @@
-namespace BookingHub.WinForms.Modulos;
+﻿namespace BookingHub.WinForms.Modulos;
 
 partial class ReportesControl
 {
+    private FlowLayoutPanel filtros = null!;
+    private FlowLayoutPanel tarjetas = null!;
+    private TableLayoutPanel panelBarbero = null!;
+    private TableLayoutPanel panelServicio = null!;
+    private TableLayoutPanel panelMetodo = null!;
+    private TableLayoutPanel inferiores = null!;
+    private TableLayoutPanel tablas = null!;
+    private TableLayoutPanel contenido = null!;
+
     private DateTimePicker _desde = null!;
     private DateTimePicker _hasta = null!;
     private Label _ingresos = null!;
@@ -36,7 +45,7 @@ partial class ReportesControl
         _hoyBoton = new Button { Name = "_hoyBoton", Text = "Hoy", AutoSize = true, MinimumSize = new Size(0, 34) };
         _exportar = new Button { Name = "_exportar", Text = "Exportar a Excel", AutoSize = true, MinimumSize = new Size(0, 34) };
 
-        var filtros = new FlowLayoutPanel { Name = "filtros", Dock = DockStyle.Fill, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = true, Padding = new Padding(0, 4, 0, 8) };
+        filtros = new FlowLayoutPanel { Name = "filtros", Dock = DockStyle.Fill, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = true, Padding = new Padding(0, 4, 0, 8) };
         filtros.Controls.Add(new Label { Text = "Desde", AutoSize = true, Margin = new Padding(0, 9, 6, 4) });
         filtros.Controls.Add(_desde);
         filtros.Controls.Add(new Label { Text = "Hasta", AutoSize = true, Margin = new Padding(0, 9, 6, 4) });
@@ -45,7 +54,7 @@ partial class ReportesControl
         filtros.Controls.Add(_hoyBoton);
         filtros.Controls.Add(_mes);
         filtros.Controls.Add(_exportar);
-        var tarjetas = new FlowLayoutPanel { Name = "tarjetas", Dock = DockStyle.Fill, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = true, Padding = new Padding(0, 4, 0, 8) };
+        tarjetas = new FlowLayoutPanel { Name = "tarjetas", Dock = DockStyle.Fill, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = true, Padding = new Padding(0, 4, 0, 8) };
         tarjetas.Controls.Add(_ingresos);
         tarjetas.Controls.Add(_itbis);
         tarjetas.Controls.Add(_propinas);
@@ -53,39 +62,39 @@ partial class ReportesControl
         tarjetas.Controls.Add(_completadas);
         tarjetas.Controls.Add(_porCobrar);
 
-        var panelBarbero = new TableLayoutPanel { Name = "panelBarbero", Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, Padding = new Padding(0, 0, 0, 8) };
+        panelBarbero = new TableLayoutPanel { Name = "panelBarbero", Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, Padding = new Padding(0, 0, 0, 8) };
         panelBarbero.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         panelBarbero.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         panelBarbero.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
         panelBarbero.Controls.Add(new Label { Text = "Por barbero: comisión (sobre el cobro sin ITBIS) + propinas = a pagar", AutoSize = true, Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point), Padding = new Padding(0, 4, 0, 6) }, 0, 0);
         panelBarbero.Controls.Add(_porBarbero, 0, 1);
-        var panelServicio = new TableLayoutPanel { Name = "panelServicio", Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, Padding = new Padding(0, 0, 8, 0) };
+        panelServicio = new TableLayoutPanel { Name = "panelServicio", Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, Padding = new Padding(0, 0, 8, 0) };
         panelServicio.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         panelServicio.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         panelServicio.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
         panelServicio.Controls.Add(new Label { Text = "Servicios y productos más vendidos", AutoSize = true, Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point), Padding = new Padding(0, 4, 0, 6) }, 0, 0);
         panelServicio.Controls.Add(_porServicio, 0, 1);
-        var panelMetodo = new TableLayoutPanel { Name = "panelMetodo", Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2 };
+        panelMetodo = new TableLayoutPanel { Name = "panelMetodo", Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2 };
         panelMetodo.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         panelMetodo.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         panelMetodo.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
         panelMetodo.Controls.Add(new Label { Text = "Por método de pago", AutoSize = true, Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point), Padding = new Padding(0, 4, 0, 6) }, 0, 0);
         panelMetodo.Controls.Add(_porMetodo, 0, 1);
-        var inferiores = new TableLayoutPanel { Name = "inferiores", Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1 };
+        inferiores = new TableLayoutPanel { Name = "inferiores", Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1 };
         inferiores.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 62F));
         inferiores.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 38F));
         inferiores.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
         inferiores.Controls.Add(panelServicio, 0, 0);
         inferiores.Controls.Add(panelMetodo, 1, 0);
 
-        var tablas = new TableLayoutPanel { Name = "tablas", Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2 };
+        tablas = new TableLayoutPanel { Name = "tablas", Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2 };
         tablas.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         tablas.RowStyles.Add(new RowStyle(SizeType.Percent, 55F));
         tablas.RowStyles.Add(new RowStyle(SizeType.Percent, 45F));
         tablas.Controls.Add(panelBarbero, 0, 0);
         tablas.Controls.Add(inferiores, 0, 1);
 
-        var contenido = new TableLayoutPanel { Name = "contenido", Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 4, Padding = new Padding(16) };
+        contenido = new TableLayoutPanel { Name = "contenido", Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 4, Padding = new Padding(16) };
         contenido.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         contenido.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         contenido.RowStyles.Add(new RowStyle(SizeType.AutoSize));

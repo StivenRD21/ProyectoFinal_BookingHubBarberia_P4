@@ -1,7 +1,12 @@
-namespace BookingHub.WinForms.Formularios;
+﻿namespace BookingHub.WinForms.Formularios;
 
 partial class FrmCobro
 {
+    private FlowLayoutPanel productos = null!;
+    private FlowLayoutPanel pago = null!;
+    private FlowLayoutPanel totales = null!;
+    private TableLayoutPanel contenido = null!;
+
     private DataGridView _grilla = null!;
     private ComboBox _item = null!;
     private NumericUpDown _cantidad = null!;
@@ -76,7 +81,7 @@ partial class FrmCobro
             Padding = new Padding(0, 0, 0, 8)
         };
 
-        var productos = new FlowLayoutPanel
+        productos = new FlowLayoutPanel
         {
             Name = "productos",
             Dock = DockStyle.Fill,
@@ -94,7 +99,7 @@ partial class FrmCobro
         productos.Controls.Add(_agregar);
         productos.Controls.Add(_quitar);
 
-        var pago = new FlowLayoutPanel
+        pago = new FlowLayoutPanel
         {
             Name = "pago",
             Dock = DockStyle.Fill,
@@ -110,7 +115,7 @@ partial class FrmCobro
         pago.Controls.Add(new Label { Text = "Referencia", AutoSize = true, Margin = new Padding(0, 9, 6, 4) });
         pago.Controls.Add(_referencia);
 
-        var totales = new FlowLayoutPanel
+        totales = new FlowLayoutPanel
         {
             Name = "totales",
             Dock = DockStyle.Fill,
@@ -125,7 +130,7 @@ partial class FrmCobro
         totales.Controls.Add(_cobrar);
         totales.Controls.Add(_cancelar);
 
-        var contenido = new TableLayoutPanel
+        contenido = new TableLayoutPanel
         {
             Name = "contenido",
             Dock = DockStyle.Fill,

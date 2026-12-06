@@ -1,7 +1,11 @@
-namespace BookingHub.WinForms.Modulos;
+﻿namespace BookingHub.WinForms.Modulos;
 
 partial class CajaControl
 {
+    private FlowLayoutPanel filtros = null!;
+    private TableLayoutPanel division = null!;
+    private TableLayoutPanel contenido = null!;
+
     private DateTimePicker _fecha = null!;
     private DataGridView _pagos = null!;
     private DataGridView _porMetodo = null!;
@@ -52,7 +56,7 @@ partial class CajaControl
         _anular = new Button { Name = "_anular", Text = "Anular cobro", AutoSize = true, MinimumSize = new Size(0, 34) };
         _exportar = new Button { Name = "_exportar", Text = "Exportar a Excel", AutoSize = true, MinimumSize = new Size(0, 34) };
 
-        var filtros = new FlowLayoutPanel
+        filtros = new FlowLayoutPanel
         {
             Name = "filtros",
             Dock = DockStyle.Fill,
@@ -68,7 +72,7 @@ partial class CajaControl
         filtros.Controls.Add(_anular);
         filtros.Controls.Add(_exportar);
 
-        var division = new TableLayoutPanel
+        division = new TableLayoutPanel
         {
             Name = "division",
             Dock = DockStyle.Fill,
@@ -81,7 +85,7 @@ partial class CajaControl
         division.Controls.Add(_pagos, 0, 0);
         division.Controls.Add(_porMetodo, 1, 0);
 
-        var contenido = new TableLayoutPanel
+        contenido = new TableLayoutPanel
         {
             Name = "contenido",
             Dock = DockStyle.Fill,

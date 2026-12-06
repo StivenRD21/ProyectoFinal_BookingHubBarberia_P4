@@ -1,7 +1,16 @@
-namespace BookingHub.WinForms.Modulos;
+﻿namespace BookingHub.WinForms.Modulos;
 
 partial class ClientesControl
 {
+    private TableLayoutPanel formulario = null!;
+    private FlowLayoutPanel acciones = null!;
+    private Panel panelFormulario = null!;
+    private Label tituloHistorial = null!;
+    private TableLayoutPanel panelDerecho = null!;
+    private FlowLayoutPanel busqueda = null!;
+    private TableLayoutPanel division = null!;
+    private TableLayoutPanel contenido = null!;
+
     private DataGridView _grilla = null!;
     private DataGridView _historial = null!;
     private TextBox _buscar = null!;
@@ -56,7 +65,7 @@ partial class ClientesControl
         _nuevo = new Button { Name = "_nuevo", Text = "Nuevo", AutoSize = true, MinimumSize = new Size(0, 34) };
         _guardar = new Button { Name = "_guardar", Text = "Guardar", AutoSize = true, MinimumSize = new Size(0, 34), Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point) };
 
-        var formulario = new TableLayoutPanel
+        formulario = new TableLayoutPanel
         {
             Name = "formulario",
             ColumnCount = 2,
@@ -79,17 +88,17 @@ partial class ClientesControl
         formulario.Controls.Add(new Label { AutoSize = true }, 0, 4);
         formulario.Controls.Add(_activo, 1, 4);
 
-        var acciones = new FlowLayoutPanel { Name = "acciones", Dock = DockStyle.Top, AutoSize = true, Padding = new Padding(8) };
+        acciones = new FlowLayoutPanel { Name = "acciones", Dock = DockStyle.Top, AutoSize = true, Padding = new Padding(8) };
         acciones.Controls.Add(_nuevo);
         acciones.Controls.Add(_guardar);
-        var panelFormulario = new Panel { Name = "panelFormulario", Dock = DockStyle.Top, AutoSize = true, AutoScroll = false, Padding = new Padding(0, 0, 0, 8) };
+        panelFormulario = new Panel { Name = "panelFormulario", Dock = DockStyle.Top, AutoSize = true, AutoScroll = false, Padding = new Padding(0, 0, 0, 8) };
         panelFormulario.Controls.Add(acciones);
         panelFormulario.Controls.Add(formulario);
         panelFormulario.Controls.Add(_modo);
         _modo.Dock = DockStyle.Top;
         _modo.Padding = new Padding(12, 12, 0, 6);
 
-        var tituloHistorial = new Label
+        tituloHistorial = new Label
         {
             Name = "tituloHistorial",
             Text = "Historial de citas",
@@ -98,7 +107,7 @@ partial class ClientesControl
             Dock = DockStyle.Top,
             Padding = new Padding(0, 12, 0, 6)
         };
-        var panelDerecho = new TableLayoutPanel
+        panelDerecho = new TableLayoutPanel
         {
             Name = "panelDerecho",
             Dock = DockStyle.Fill,
@@ -116,17 +125,17 @@ partial class ClientesControl
         panelDerecho.Controls.Add(_resumen, 0, 2);
         panelDerecho.Controls.Add(_historial, 0, 3);
 
-        var busqueda = new FlowLayoutPanel { Name = "busqueda", Dock = DockStyle.Fill, AutoSize = true, Padding = new Padding(0, 4, 0, 8), WrapContents = true };
+        busqueda = new FlowLayoutPanel { Name = "busqueda", Dock = DockStyle.Fill, AutoSize = true, Padding = new Padding(0, 4, 0, 8), WrapContents = true };
         busqueda.Controls.Add(_buscar);
         busqueda.Controls.Add(_inactivos);
-        var division = new TableLayoutPanel { Name = "division", Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1 };
+        division = new TableLayoutPanel { Name = "division", Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1 };
         division.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 60F));
         division.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40F));
         division.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
         division.Controls.Add(_grilla, 0, 0);
         division.Controls.Add(panelDerecho, 1, 0);
 
-        var contenido = new TableLayoutPanel { Name = "contenido", Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 3, Padding = new Padding(16) };
+        contenido = new TableLayoutPanel { Name = "contenido", Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 3, Padding = new Padding(16) };
         contenido.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         contenido.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         contenido.RowStyles.Add(new RowStyle(SizeType.AutoSize));

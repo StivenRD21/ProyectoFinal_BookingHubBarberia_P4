@@ -1,7 +1,11 @@
-namespace BookingHub.WinForms.Modulos;
+﻿namespace BookingHub.WinForms.Modulos;
 
 partial class AgendaControl
 {
+    private FlowLayoutPanel filtros = null!;
+    private FlowLayoutPanel acciones = null!;
+    private TableLayoutPanel contenido = null!;
+
     private DateTimePicker _fecha = null!;
     private ComboBox _barbero = null!;
     private ComboBox _estado = null!;
@@ -47,7 +51,7 @@ partial class AgendaControl
         _eliminar = new Button { Name = "_eliminar", Text = "Eliminar", AutoSize = true, MinimumSize = new Size(0, 34) };
         _reprogramar = new Button { Name = "_reprogramar", Text = "Reprogramar", AutoSize = true, MinimumSize = new Size(0, 34) };
 
-        var filtros = new FlowLayoutPanel
+        filtros = new FlowLayoutPanel
         {
             Name = "filtros",
             Dock = DockStyle.Fill,
@@ -62,7 +66,7 @@ partial class AgendaControl
         filtros.Controls.Add(_barbero);
         filtros.Controls.Add(_actualizar);
 
-        var acciones = new FlowLayoutPanel
+        acciones = new FlowLayoutPanel
         {
             Name = "acciones",
             Dock = DockStyle.Fill,
@@ -79,7 +83,7 @@ partial class AgendaControl
         acciones.Controls.Add(_cambiarEstado);
         acciones.Controls.Add(_eliminar);
 
-        var contenido = new TableLayoutPanel
+        contenido = new TableLayoutPanel
         {
             Name = "contenido",
             Dock = DockStyle.Fill,
