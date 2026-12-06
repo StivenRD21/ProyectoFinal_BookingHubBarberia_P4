@@ -6,6 +6,13 @@
 
 Solución para la administración de una barbería: API ASP.NET Core, clientes Blazor WebAssembly y WinForms, aplicación Android y pruebas unitarias.
 
+## Arquitectura de proyectos
+
+- `BookingHub.Domain` contiene las entidades de negocio y no depende de otros proyectos.
+- `BookingHub.Application` contiene los casos de uso, DTOs y el contrato de persistencia `IBookingHubContextFactory`; depende de Domain, no de Infrastructure.
+- `BookingHub.Infrastructure` implementa ese contrato con EF Core y SQL Server; depende de Application y Domain.
+- `BookingHub.API` compone Application e Infrastructure. Blazor, WinForms y Android consumen la API.
+
 ## Requisitos
 
 - .NET 10 SDK.

@@ -1,11 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using BookingHub.Infrastructure.Models;
+using BookingHub.Application.Persistence;
+using BookingHub.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace BookingHub.Infrastructure.Data;
 
-public partial class BookingHubContext : DbContext
+public partial class BookingHubContext : DbContext, IBookingHubContext
 {
     public BookingHubContext()
     {

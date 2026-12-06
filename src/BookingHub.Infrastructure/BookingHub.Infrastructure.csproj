@@ -12,4 +12,9 @@
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.15" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\BookingHub.Application\BookingHub.Application.csproj" />
+    <ProjectReference Include="..\BookingHub.Domain\BookingHub.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

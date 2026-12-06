@@ -1,6 +1,6 @@
 using Aplicada1.Core;
 using BookingHub.Application.DTOs;
-using BookingHub.Infrastructure.Data;
+using BookingHub.Application.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 namespace BookingHub.Application.Services;
@@ -10,7 +10,7 @@ namespace BookingHub.Application.Services;
 /// El cliente se identifica con su número de cliente y su teléfono.
 /// </summary>
 public class ReservaService(
-    IDbContextFactory<BookingHubContext> contextFactory,
+    IBookingHubContextFactory contextFactory,
     CitaService citaService,
     DisponibilidadService disponibilidadService)
 {

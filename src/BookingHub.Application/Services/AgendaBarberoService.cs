@@ -1,13 +1,13 @@
 using Aplicada1.Core;
 using BookingHub.Application.DTOs;
-using BookingHub.Infrastructure.Data;
-using BookingHub.Infrastructure.Models;
+using BookingHub.Application.Persistence;
+using BookingHub.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace BookingHub.Application.Services;
 
 /// <summary>Horarios semanales y días libres de los barberos.</summary>
-public class AgendaBarberoService(IDbContextFactory<BookingHubContext> contextFactory)
+public class AgendaBarberoService(IBookingHubContextFactory contextFactory)
 {
     private static readonly string[] TiposPorDefecto = ["Día libre", "Vacaciones", "Enfermedad", "Feriado", "Otro"];
 

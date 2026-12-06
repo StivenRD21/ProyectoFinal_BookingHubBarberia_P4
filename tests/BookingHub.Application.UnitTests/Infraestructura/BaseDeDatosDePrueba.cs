@@ -1,5 +1,6 @@
+using BookingHub.Application.Persistence;
+using BookingHub.Domain.Entities;
 using BookingHub.Infrastructure.Data;
-using BookingHub.Infrastructure.Models;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,26 +9,27 @@ namespace BookingHub.Application.UnitTests.Infraestructura;
 public sealed class BaseDeDatosDePrueba : IDisposable
 {
     private readonly SqliteConnection _conexion;
+    private readonly DbContextOptions<BookingHubContext> _opciones;
 
-    public IDbContextFactory<BookingHubContext> Factory { get; }
+    public IBookingHubContextFactory Factory { get; }
 
     public BaseDeDatosDePrueba()
     {
         _conexion = new SqliteConnection("DataSource=:memory:");
         _conexion.Open();
 
-        var opciones = new DbContextOptionsBuilder<BookingHubContext>()
+        _opciones = new DbContextOptionsBuilder<BookingHubContext>()
             .UseSqlite(_conexion)
             .Options;
 
-        Factory = new ContextoDePruebaFactory(opciones);
+        Factory = new ContextoDePruebaFactory(_opciones);
 
-        using var contexto = Factory.CreateDbContext();
+        using var contexto = new ContextoSqlite(_opciones);
         contexto.Database.EnsureCreated();
         Sembrar(contexto);
     }
 
-    public BookingHubContext CrearContexto() => Factory.CreateDbContext();
+    public BookingHubContext CrearContexto() => new ContextoSqlite(_opciones);
 
     private static void Sembrar(BookingHubContext contexto)
     {
@@ -78,9 +80,15 @@ public sealed class BaseDeDatosDePrueba : IDisposable
     public void Dispose() => _conexion.Dispose();
 
     private sealed class ContextoDePruebaFactory(DbContextOptions<BookingHubContext> opciones)
-        : IDbContextFactory<BookingHubContext>
+        : IBookingHubContextFactory
     {
-        public BookingHubContext CreateDbContext() => new ContextoSqlite(opciones);
+        public IBookingHubContext CreateDbContext() => new ContextoSqlite(opciones);
+
+        public Task<IBookingHubContext> CreateDbContextAsync(CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return Task.FromResult<IBookingHubContext>(new ContextoSqlite(opciones));
+        }
     }
 
     private sealed class ContextoSqlite(DbContextOptions<BookingHubContext> opciones) : BookingHubContext(opciones)
