@@ -5,53 +5,29 @@ using System.Text;
 
 namespace BookingHub.WinForms.Formularios;
 
-public class FrmRecibo : Form
+public partial class FrmRecibo : Form
 {
-    private readonly string _contenido;
+    private string _contenido = string.Empty;
     private readonly Font _fuenteImpresion = new("Consolas", 10f);
     private int _lineaActual;
 
-    public FrmRecibo(string titulo, string contenido)
+    public FrmRecibo()
+    {
+        InitializeComponent();
+    }
+
+    public FrmRecibo(string titulo, string contenido) : this()
     {
         _contenido = contenido;
         Text = titulo;
-        Font = Ui.Fuente;
-        StartPosition = FormStartPosition.CenterParent;
-        Size = new Size(480, 620);
-        BackColor = Ui.Superficie;
-        Icon = Ui.Icono();
-        Ui.EfectoVentana(this);
+        _texto.Text = contenido.Replace("\n", Environment.NewLine);
 
-        var texto = new TextBox
-        {
-            Multiline = true,
-            ReadOnly = true,
-            ScrollBars = ScrollBars.Vertical,
-            Dock = DockStyle.Fill,
-            Font = _fuenteImpresion,
-            Text = contenido.Replace("\n", Environment.NewLine),
-            BackColor = Ui.Superficie,
-            BorderStyle = BorderStyle.None
-        };
-
-        var imprimir = Ui.Boton("Imprimir", primario: true);
-        var cerrar = Ui.Boton("Cerrar");
-        cerrar.DialogResult = DialogResult.OK;
-        CancelButton = cerrar;
-        var barra = Ui.Barra(imprimir, cerrar);
-        barra.Dock = DockStyle.Bottom;
-
-        var contenedor = new Panel { Dock = DockStyle.Fill, Padding = new Padding(16) };
-        contenedor.Controls.Add(texto);
-        contenedor.Controls.Add(barra);
-        Controls.Add(contenedor);
-
-        imprimir.Click += (_, _) => Imprimir();
+        _imprimir.Click += (_, _) => Imprimir();
         Shown += (_, _) =>
         {
-            texto.SelectionStart = 0;
-            texto.SelectionLength = 0;
-            imprimir.Focus();
+            _texto.SelectionStart = 0;
+            _texto.SelectionLength = 0;
+            _imprimir.Focus();
         };
     }
 

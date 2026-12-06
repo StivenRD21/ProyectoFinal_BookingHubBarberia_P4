@@ -3,79 +3,31 @@ using BookingHub.WinForms.Models;
 
 namespace BookingHub.WinForms.Formularios;
 
-public class FrmCobro : Form
+public partial class FrmCobro : Form
 {
-    private readonly Apis _apis;
-    private readonly CitaDto _cita;
-    private readonly List<CitaDetalleDto> _detalles;
-    private readonly DataGridView _grilla = Ui.Grilla();
-    private readonly ComboBox _item = Ui.Lista();
-    private readonly NumericUpDown _cantidad = Ui.Numero(99, 0, 1);
-    private readonly NumericUpDown _descuento = Ui.Numero(100000);
-    private readonly ComboBox _metodo = Ui.Lista();
-    private readonly NumericUpDown _propina = Ui.Numero(100000);
-    private readonly TextBox _referencia = new() { Width = 200 };
-    private readonly Label _total = new() { AutoSize = true, Font = Ui.Titulo };
-    private readonly Label _itbis = new() { AutoSize = true, ForeColor = Ui.TextoSuave };
-    private readonly Button _cobrar = Ui.Boton("Cobrar y emitir recibo", primario: true);
+    private Apis _apis = null!;
+    private CitaDto _cita = null!;
+    private readonly List<CitaDetalleDto> _detalles = [];
     private List<CatalogoItemDto> _catalogo = [];
     private int _estadoCompletadaId;
 
     private sealed record FilaDetalle(int Indice, string Item, int Cantidad, decimal Precio, decimal Descuento, decimal Subtotal);
 
-    public FrmCobro(Apis apis, CitaDto cita)
+    public FrmCobro()
+    {
+        InitializeComponent();
+    }
+
+    public FrmCobro(Apis apis, CitaDto cita) : this()
     {
         _apis = apis;
         _cita = cita;
-        _detalles = (cita.Detalles ?? []).Select(d => d with { }).ToList();
-
-        Text = "Cobrar cita";
-        Font = Ui.Fuente;
-        StartPosition = FormStartPosition.CenterParent;
-        Size = new Size(820, 640);
-        MinimumSize = new Size(700, 560);
-        BackColor = Ui.Superficie;
-        Icon = Ui.Icono();
-        Ui.EfectoVentana(this);
-
-        var encabezado = new Label
-        {
-            Text = $"{cita.ClienteNombre}  ·  {cita.BarberoNombre}  ·  {cita.FechaInicio:dd/MM/yyyy HH:mm}",
-            Font = Ui.Destacado,
-            AutoSize = true,
-            Dock = DockStyle.Top,
-            Padding = new Padding(0, 0, 0, 10)
-        };
-
-        _item.Width = 260;
-        _cantidad.Width = 60;
-        _cantidad.Value = 1;
-        _descuento.Width = 90;
-        var agregar = Ui.Boton("Agregar");
-        var quitar = Ui.Boton("Quitar seleccionado");
-        var barraItems = Ui.Barra(Ui.Etiqueta("Servicio o producto"), _item, Ui.Etiqueta("Cant."), _cantidad, Ui.Etiqueta("Descuento"), _descuento, agregar, quitar);
-
-        _metodo.Width = 160;
-        _propina.Width = 90;
-        var cancelar = Ui.Boton("Cancelar");
-        cancelar.DialogResult = DialogResult.Cancel;
-        CancelButton = cancelar;
-        var barraPago = Ui.Barra(Ui.Etiqueta("Método de pago"), _metodo, Ui.Etiqueta("Propina"), _propina, Ui.Etiqueta("Referencia"), _referencia);
-        barraPago.Dock = DockStyle.Bottom;
-        var barraTotal = Ui.Barra(_total, _itbis, _cobrar, cancelar);
-        barraTotal.Dock = DockStyle.Bottom;
-
-        var contenedor = new Panel { Dock = DockStyle.Fill, Padding = new Padding(20) };
-        contenedor.Controls.Add(_grilla);
-        contenedor.Controls.Add(barraItems);
-        contenedor.Controls.Add(encabezado);
-        contenedor.Controls.Add(barraPago);
-        contenedor.Controls.Add(barraTotal);
-        Controls.Add(contenedor);
+        _detalles.AddRange((cita.Detalles ?? []).Select(d => d with { }));
+        _encabezado.Text = $"{cita.ClienteNombre}  ·  {cita.BarberoNombre}  ·  {cita.FechaInicio:dd/MM/yyyy HH:mm}";
 
         Load += async (_, _) => await Cargar();
-        agregar.Click += (_, _) => Agregar();
-        quitar.Click += (_, _) => Quitar();
+        _agregar.Click += (_, _) => Agregar();
+        _quitar.Click += (_, _) => Quitar();
         _cobrar.Click += async (_, _) => await Cobrar();
     }
 

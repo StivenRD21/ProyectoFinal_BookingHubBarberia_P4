@@ -3,24 +3,9 @@ using BookingHub.WinForms.Models;
 
 namespace BookingHub.WinForms.Formularios;
 
-public class FrmNuevaCita : Form
+public partial class FrmNuevaCita : Form
 {
-    private readonly Apis _apis;
-    private readonly ComboBox _cliente = Ui.Lista();
-    private readonly CheckBox _clienteNuevo = new() { Text = "Es un cliente nuevo", AutoSize = true };
-    private readonly TextBox _nombre = new() { Enabled = false };
-    private readonly TextBox _telefono = new() { Enabled = false };
-    private readonly CheckedListBox _servicio = new() { CheckOnClick = true, IntegralHeight = false, Height = 110, MinimumSize = new Size(0, 110), BorderStyle = BorderStyle.FixedSingle };
-    private readonly ComboBox _barbero = Ui.Lista();
-    private readonly ComboBox _estado = Ui.Lista();
-    private readonly DateTimePicker _fecha = new() { Format = DateTimePickerFormat.Short };
-    private readonly ComboBox _horaLibre = Ui.Lista();
-    private readonly Label _infoHoras = new() { AutoSize = true, ForeColor = Ui.TextoSuave };
-    private readonly CheckBox _otraHora = new() { Text = "Usar otra hora (cliente sin cita previa)", AutoSize = true };
-    private readonly DateTimePicker _horaManual = new() { Format = DateTimePickerFormat.Custom, CustomFormat = "HH:mm", ShowUpDown = true, Enabled = false };
-    private readonly TextBox _notas = new();
-    private readonly Label _resumen = new() { AutoSize = true, ForeColor = Ui.TextoSuave };
-    private readonly Button _guardar = Ui.Boton("Guardar cita", primario: true);
+    private Apis _apis = null!;
     private List<CatalogoItemDto> _servicios = [];
     private bool _cargado;
     private int _consultaHoras;
@@ -36,52 +21,18 @@ public class FrmNuevaCita : Form
         public override string ToString() => $"{Item.Nombre} · {Mensajes.Precio(Item.Precio)} · {Item.DuracionMin ?? 30} min";
     }
 
-    public FrmNuevaCita(Apis apis, DateTime fecha)
+    public FrmNuevaCita()
+    {
+        InitializeComponent();
+    }
+
+    public FrmNuevaCita(Apis apis, DateTime fecha) : this()
     {
         _apis = apis;
-        Text = "Nueva cita";
-        Font = Ui.Fuente;
-        StartPosition = FormStartPosition.CenterParent;
-        FormBorderStyle = FormBorderStyle.FixedDialog;
-        MaximizeBox = false;
-        MinimizeBox = false;
-        ClientSize = new Size(560, 700);
-        BackColor = Ui.Superficie;
-        Icon = Ui.Icono();
-        Ui.EfectoVentana(this);
-        AcceptButton = _guardar;
-
         _fecha.Value = fecha.Date < DateTime.Today ? DateTime.Today : fecha.Date;
         var ahora = DateTime.Now;
         _horaManual.Value = DateTime.Today.AddHours(ahora.Hour).AddMinutes(ahora.Minute < 30 ? 30 : 60);
         _horaLibre.DisplayMember = nameof(OpcionHora.Texto);
-
-        var formulario = Ui.Formulario(
-            ("Cliente", _cliente),
-            ("", _clienteNuevo),
-            ("Nombre", _nombre),
-            ("Teléfono", _telefono),
-            ("Servicios", _servicio),
-            ("Barbero", _barbero),
-            ("Fecha", _fecha),
-            ("Hora libre", _horaLibre),
-            ("", _infoHoras),
-            ("", _otraHora),
-            ("Otra hora", _horaManual),
-            ("Estado", _estado),
-            ("Notas", _notas),
-            ("", _resumen));
-
-        var cancelar = Ui.Boton("Cancelar");
-        cancelar.DialogResult = DialogResult.Cancel;
-        CancelButton = cancelar;
-        var botones = Ui.Barra(_guardar, cancelar);
-        botones.Dock = DockStyle.Bottom;
-
-        var contenedor = new Panel { Dock = DockStyle.Fill, Padding = new Padding(20), AutoScroll = true };
-        contenedor.Controls.Add(formulario);
-        contenedor.Controls.Add(botones);
-        Controls.Add(contenedor);
 
         Load += async (_, _) => await Cargar();
         _clienteNuevo.CheckedChanged += (_, _) =>

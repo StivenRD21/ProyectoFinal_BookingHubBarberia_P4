@@ -3,24 +3,11 @@ using BookingHub.WinForms.Models;
 
 namespace BookingHub.WinForms.Modulos;
 
-public class PersonalControl : UserControl
+public partial class PersonalControl : UserControl
 {
     private const string RolBarbero = "Barbero";
 
-    private readonly Apis _apis;
-    private readonly DataGridView _grilla = Ui.Grilla();
-    private readonly TextBox _nombre = new();
-    private readonly TextBox _email = new();
-    private readonly TextBox _telefono = new();
-    private readonly ComboBox _rol = Ui.Lista();
-    private readonly TextBox _password = new() { UseSystemPasswordChar = true, PlaceholderText = "Vacío = no cambiar" };
-    private readonly CheckBox _activo = new() { Text = "Activo", AutoSize = true, Checked = true };
-    private readonly TextBox _apodo = new();
-    private readonly TextBox _cedula = new();
-    private readonly NumericUpDown _comision = Ui.Numero(100, 0);
-    private readonly Button _color = Ui.Boton("Elegir color");
-    private readonly GroupBox _grupoBarbero = new() { Text = "Datos de barbero", AutoSize = true, Padding = new Padding(10) };
-    private readonly Label _modo = new() { AutoSize = true, Font = Ui.Destacado, Padding = new Padding(0, 0, 0, 6) };
+    private Apis _apis = null!;
     private List<UsuarioDto> _usuarios = [];
     private List<BarberoDto> _barberos = [];
     private int _usuarioId;
@@ -28,36 +15,21 @@ public class PersonalControl : UserControl
 
     private sealed record FilaUsuario(int Id, string Nombre, string Email, string Rol, string Barbero, bool Activo, string UltimoLogin);
 
-    public PersonalControl(Apis apis)
+    public PersonalControl()
+    {
+        InitializeComponent();
+    }
+
+    public PersonalControl(Apis apis) : this()
     {
         _apis = apis;
-
         _comision.Value = 50;
-        _grupoBarbero.Controls.Add(Ui.Formulario(("Apodo", _apodo), ("Cédula", _cedula), ("Comisión (%)", _comision), ("Color", _color)));
-        var nuevo = Ui.Boton("Nuevo");
-        var guardar = Ui.Boton("Guardar", primario: true);
-
-        var formulario = Ui.Formulario(
-            ("Nombre", _nombre),
-            ("Correo", _email),
-            ("Teléfono", _telefono),
-            ("Rol", _rol),
-            ("Contraseña", _password),
-            ("", _activo));
-
-        var panelFormulario = new Panel { Dock = DockStyle.Right, Width = 400, Padding = new Padding(16, 0, 0, 0) };
-        panelFormulario.Controls.Add(Ui.EnVidrio(Ui.Columna(_modo, formulario, _grupoBarbero, Ui.Barra(nuevo, guardar)), llenar: false));
-
-        Controls.Add(Ui.EnVidrio(_grilla));
-        Controls.Add(panelFormulario);
-        Controls.Add(Ui.TituloModulo("Personal y usuarios del sistema"));
-
         Load += async (_, _) => await Inicializar();
         _grilla.SelectionChanged += (_, _) => Editar();
         _rol.SelectedIndexChanged += (_, _) => _grupoBarbero.Visible = EsRolBarbero();
         _color.Click += (_, _) => ElegirColor();
-        nuevo.Click += (_, _) => Limpiar();
-        guardar.Click += async (_, _) => await Guardar();
+        _nuevo.Click += (_, _) => Limpiar();
+        _guardar.Click += async (_, _) => await Guardar();
     }
 
     private async Task Inicializar()

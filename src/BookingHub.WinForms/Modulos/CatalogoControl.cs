@@ -5,53 +5,28 @@ using System.Net;
 
 namespace BookingHub.WinForms.Modulos;
 
-public class CatalogoControl : UserControl
+public partial class CatalogoControl : UserControl
 {
-    private readonly Apis _apis;
-    private readonly DataGridView _grilla = Ui.Grilla();
-    private readonly TextBox _nombre = new();
-    private readonly TextBox _descripcion = new() { Multiline = true, Height = 60 };
-    private readonly ComboBox _tipo = Ui.Lista();
-    private readonly NumericUpDown _precio = Ui.Numero(100000);
-    private readonly NumericUpDown _duracion = Ui.Numero(600, 0);
-    private readonly CheckBox _activo = new() { Text = "Activo", AutoSize = true, Checked = true };
-    private readonly Label _modo = new() { AutoSize = true, Font = Ui.Destacado, Dock = DockStyle.Top, Padding = new Padding(0, 0, 0, 6) };
+    private Apis _apis = null!;
     private List<CatalogoItemDto> _items = [];
     private int _itemId;
 
     private sealed record FilaItem(int Id, string Nombre, string Tipo, decimal Precio, string Duracion, bool Activo);
 
-    public CatalogoControl(Apis apis)
+    public CatalogoControl()
+    {
+        InitializeComponent();
+    }
+
+    public CatalogoControl(Apis apis) : this()
     {
         _apis = apis;
-        _tipo.Items.AddRange(["Servicio", "Producto"]);
-        _tipo.SelectedIndex = 0;
-
-        var nuevo = Ui.Boton("Nuevo");
-        var guardar = Ui.Boton("Guardar", primario: true);
-        var eliminar = Ui.Boton("Eliminar");
-
-        var formulario = Ui.Formulario(
-            ("Nombre", _nombre),
-            ("Descripción", _descripcion),
-            ("Tipo", _tipo),
-            ("Precio", _precio),
-            ("Duración (min)", _duracion),
-            ("", _activo));
-
-        var panelFormulario = new Panel { Dock = DockStyle.Right, Width = 380, Padding = new Padding(16, 0, 0, 0) };
-        panelFormulario.Controls.Add(Ui.EnVidrio(Ui.Columna(_modo, formulario, Ui.Barra(nuevo, guardar, eliminar)), llenar: false));
-
-        Controls.Add(Ui.EnVidrio(_grilla));
-        Controls.Add(panelFormulario);
-        Controls.Add(Ui.TituloModulo("Catálogo de servicios y productos"));
-
         Load += async (_, _) => await Cargar();
         _grilla.SelectionChanged += (_, _) => Editar();
         _tipo.SelectedIndexChanged += (_, _) => _duracion.Enabled = _tipo.SelectedIndex == 0;
-        nuevo.Click += (_, _) => Limpiar();
-        guardar.Click += async (_, _) => await Guardar();
-        eliminar.Click += async (_, _) => await Eliminar();
+        _nuevo.Click += (_, _) => Limpiar();
+        _guardar.Click += async (_, _) => await Guardar();
+        _eliminar.Click += async (_, _) => await Eliminar();
         Limpiar();
     }
 
