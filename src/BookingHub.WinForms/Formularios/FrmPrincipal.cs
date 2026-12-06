@@ -12,6 +12,8 @@ public partial class FrmPrincipal : Form
     public FrmPrincipal()
     {
         InitializeComponent();
+        _logo.Image = Ui.ImagenLogo();
+        Icon = Ui.Icono();
     }
 
     public FrmPrincipal(Apis apis, Sesion sesion) : this()
@@ -95,6 +97,9 @@ public partial class FrmPrincipal : Form
 
     private void AgregarSeccion(string titulo, UserControl modulo)
     {
+        if (_secciones.Count == 0)
+            _contenido.Controls.Remove(_vistaPrevia);
+
         var indice = _secciones.Count;
         var boton = Ui.Boton(titulo);
         boton.AutoSize = true;

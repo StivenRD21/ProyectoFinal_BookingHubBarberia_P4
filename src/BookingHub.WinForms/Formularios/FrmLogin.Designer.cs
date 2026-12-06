@@ -1,5 +1,3 @@
-using BookingHub.WinForms.Infraestructura;
-
 namespace BookingHub.WinForms.Formularios;
 
 partial class FrmLogin
@@ -9,6 +7,12 @@ partial class FrmLogin
     private Button _entrar = null!;
     private Label _error = null!;
     private Panel _tarjeta = null!;
+    private FlowLayoutPanel _contenido = null!;
+    private PictureBox _logo = null!;
+    private Label _nombre = null!;
+    private Label _subtitulo = null!;
+    private Label _correoEtiqueta = null!;
+    private Label _claveEtiqueta = null!;
 
     private void InitializeComponent()
     {
@@ -25,11 +29,15 @@ partial class FrmLogin
             UseSystemPasswordChar = true,
             Margin = new Padding(0, 0, 0, 6)
         };
-        _entrar = Ui.Boton("Entrar", primario: true);
-        _entrar.Name = "_entrar";
-        _entrar.AutoSize = false;
-        _entrar.Size = new Size(_email.Width, 40);
-        _entrar.Margin = new Padding(0, 16, 0, 0);
+        _entrar = new Button
+        {
+            Name = "_entrar",
+            Text = "Entrar",
+            AutoSize = false,
+            Size = new Size(280, 40),
+            Margin = new Padding(0, 16, 0, 0),
+            Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point)
+        };
 
         _error = new Label
         {
@@ -40,46 +48,69 @@ partial class FrmLogin
             Margin = new Padding(0, 4, 0, 0)
         };
 
-        var contenido = new FlowLayoutPanel
+        _contenido = new FlowLayoutPanel
         {
-            Name = "contenido",
+            Name = "_contenido",
             FlowDirection = FlowDirection.TopDown,
             AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
             WrapContents = false,
             BackColor = SystemColors.Window
         };
-        var logo = Ui.Logo(56);
-        logo.Name = "logo";
-        logo.Anchor = AnchorStyles.None;
-        logo.Margin = new Padding(0, 0, 0, 14);
-        var nombre = new Label
+        _logo = new PictureBox
         {
-            Name = "nombre",
-            Text = Ui.Marca,
-            Font = Ui.Titulo,
-            ForeColor = Ui.Tinta,
+            Name = "_logo",
+            SizeMode = PictureBoxSizeMode.Zoom,
+            Size = new Size(56, 56),
+            Anchor = AnchorStyles.None,
+            Margin = new Padding(0, 0, 0, 14)
+        };
+        _nombre = new Label
+        {
+            Name = "_nombre",
+            Text = "CerquilloApp",
+            Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point),
+            ForeColor = SystemColors.ControlText,
             AutoSize = true,
             Anchor = AnchorStyles.None,
             Margin = Padding.Empty
         };
-        var subtitulo = new Label
+        _subtitulo = new Label
         {
-            Name = "subtitulo",
+            Name = "_subtitulo",
             Text = "Recepción y caja",
-            ForeColor = Ui.TextoSuave,
+            ForeColor = SystemColors.GrayText,
             AutoSize = true,
             Anchor = AnchorStyles.None,
             Margin = new Padding(0, 2, 0, 22)
         };
-        var correo = Ui.Etiqueta("Correo");
-        correo.Name = "correo";
-        correo.Margin = new Padding(0, 6, 0, 4);
-        var clave = Ui.Etiqueta("Contraseña");
-        clave.Name = "clave";
-        clave.Margin = new Padding(0, 6, 0, 4);
-
-        contenido.Controls.AddRange(
-            logo, nombre, subtitulo, correo, _email, clave, _password, _error, _entrar);
+        _correoEtiqueta = new Label
+        {
+            Name = "_correoEtiqueta",
+            Text = "Correo",
+            AutoSize = true,
+            Anchor = AnchorStyles.Left,
+            ForeColor = SystemColors.GrayText,
+            Margin = new Padding(0, 6, 0, 4)
+        };
+        _claveEtiqueta = new Label
+        {
+            Name = "_claveEtiqueta",
+            Text = "Contraseña",
+            AutoSize = true,
+            Anchor = AnchorStyles.Left,
+            ForeColor = SystemColors.GrayText,
+            Margin = new Padding(0, 6, 0, 4)
+        };
+        _contenido.Controls.Add(_logo);
+        _contenido.Controls.Add(_nombre);
+        _contenido.Controls.Add(_subtitulo);
+        _contenido.Controls.Add(_correoEtiqueta);
+        _contenido.Controls.Add(_email);
+        _contenido.Controls.Add(_claveEtiqueta);
+        _contenido.Controls.Add(_password);
+        _contenido.Controls.Add(_error);
+        _contenido.Controls.Add(_entrar);
 
         _tarjeta = new Panel
         {
@@ -90,13 +121,11 @@ partial class FrmLogin
             BorderStyle = BorderStyle.FixedSingle,
             BackColor = SystemColors.Window
         };
-        contenido.Location = new Point(_tarjeta.Padding.Left, _tarjeta.Padding.Top);
-        _tarjeta.Controls.Add(contenido);
+        _tarjeta.Controls.Add(_contenido);
 
         SuspendLayout();
-        Text = $"{Ui.Marca} · Iniciar sesión";
-        Icon = Ui.Icono();
-        Font = Ui.Fuente;
+        Text = "CerquilloApp · Iniciar sesión";
+        Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         MinimizeBox = false;

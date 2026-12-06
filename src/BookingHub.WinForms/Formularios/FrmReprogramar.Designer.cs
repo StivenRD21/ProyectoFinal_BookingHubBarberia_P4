@@ -1,5 +1,3 @@
-using BookingHub.WinForms.Infraestructura;
-
 namespace BookingHub.WinForms.Formularios;
 
 partial class FrmReprogramar
@@ -14,67 +12,188 @@ partial class FrmReprogramar
     private Button _guardar = null!;
     private Button _cancelar = null!;
     private Label _actual = null!;
+    private Panel _contenedor = null!;
+    private TableLayoutPanel _formulario = null!;
+    private FlowLayoutPanel _botones = null!;
+    private Label _barberoEtiqueta = null!;
+    private Label _fechaEtiqueta = null!;
+    private Label _horaLibreEtiqueta = null!;
+    private Label _infoHorasEtiqueta = null!;
+    private Label _otraHoraEtiqueta = null!;
+    private Label _horaManualEtiqueta = null!;
+    private Label _resumenEtiqueta = null!;
 
     private void InitializeComponent()
     {
-        _barbero = Ui.Lista();
+        _barbero = new ComboBox();
+        _fecha = new DateTimePicker();
+        _horaLibre = new ComboBox();
+        _infoHoras = new Label();
+        _otraHora = new CheckBox();
+        _horaManual = new DateTimePicker();
+        _resumen = new Label();
+        _guardar = new Button();
+        _cancelar = new Button();
+        _actual = new Label();
+        _barberoEtiqueta = new Label();
+        _fechaEtiqueta = new Label();
+        _horaLibreEtiqueta = new Label();
+        _infoHorasEtiqueta = new Label();
+        _otraHoraEtiqueta = new Label();
+        _horaManualEtiqueta = new Label();
+        _resumenEtiqueta = new Label();
+        _formulario = new TableLayoutPanel();
+        _botones = new FlowLayoutPanel();
+        _contenedor = new Panel();
+
         _barbero.Name = "_barbero";
-        _fecha = new DateTimePicker { Name = "_fecha", Format = DateTimePickerFormat.Short };
-        _horaLibre = Ui.Lista();
+        _barbero.DropDownStyle = ComboBoxStyle.DropDownList;
+        _barbero.Dock = DockStyle.Fill;
+        _fecha.Name = "_fecha";
+        _fecha.Format = DateTimePickerFormat.Short;
+        _fecha.Dock = DockStyle.Fill;
         _horaLibre.Name = "_horaLibre";
-        _infoHoras = new Label { Name = "_infoHoras", AutoSize = true, ForeColor = Ui.TextoSuave };
-        _otraHora = new CheckBox { Name = "_otraHora", Text = "Usar otra hora", AutoSize = true };
-        _horaManual = new DateTimePicker
-        {
-            Name = "_horaManual",
-            Format = DateTimePickerFormat.Custom,
-            CustomFormat = "HH:mm",
-            ShowUpDown = true,
-            Enabled = false
-        };
-        _resumen = new Label { Name = "_resumen", AutoSize = true, ForeColor = Ui.TextoSuave };
-        _guardar = Ui.Boton("Reprogramar", primario: true);
+        _horaLibre.DropDownStyle = ComboBoxStyle.DropDownList;
+        _horaLibre.Dock = DockStyle.Fill;
+        _infoHoras.Name = "_infoHoras";
+        _infoHoras.Text = "Las horas disponibles aparecerán al elegir un barbero y una fecha.";
+        _infoHoras.AutoSize = true;
+        _infoHoras.ForeColor = SystemColors.GrayText;
+        _infoHoras.Anchor = AnchorStyles.Left;
+        _otraHora.Name = "_otraHora";
+        _otraHora.Text = "Usar otra hora";
+        _otraHora.AutoSize = true;
+        _otraHora.Anchor = AnchorStyles.Left;
+        _horaManual.Name = "_horaManual";
+        _horaManual.Format = DateTimePickerFormat.Custom;
+        _horaManual.CustomFormat = "HH:mm";
+        _horaManual.ShowUpDown = true;
+        _horaManual.Enabled = false;
+        _horaManual.Dock = DockStyle.Fill;
+        _resumen.Name = "_resumen";
+        _resumen.Text = "Elige una hora para ver el nuevo horario.";
+        _resumen.AutoSize = true;
+        _resumen.ForeColor = SystemColors.GrayText;
+        _resumen.Anchor = AnchorStyles.Left;
         _guardar.Name = "_guardar";
-        _cancelar = Ui.Boton("Cancelar");
+        _guardar.Text = "Reprogramar";
+        _guardar.AutoSize = true;
+        _guardar.MinimumSize = new Size(0, 34);
+        _guardar.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point);
+        _guardar.Margin = new Padding(0, 4, 8, 4);
         _cancelar.Name = "_cancelar";
+        _cancelar.Text = "Cancelar";
+        _cancelar.AutoSize = true;
+        _cancelar.MinimumSize = new Size(0, 34);
         _cancelar.DialogResult = DialogResult.Cancel;
-        _actual = new Label
-        {
-            Name = "_actual",
-            AutoSize = true,
-            Font = Ui.Destacado,
-            Dock = DockStyle.Top,
-            Padding = new Padding(0, 0, 0, 12)
-        };
+        _cancelar.Margin = new Padding(0, 4, 8, 4);
+        _actual.Name = "_actual";
+        _actual.Text = "Información de la cita actual";
+        _actual.AutoSize = true;
+        _actual.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point);
+        _actual.Dock = DockStyle.Top;
+        _actual.Padding = new Padding(0, 0, 0, 12);
 
-        var formulario = Ui.Formulario(
-            ("Barbero", _barbero),
-            ("Fecha", _fecha),
-            ("Hora libre", _horaLibre),
-            ("", _infoHoras),
-            ("", _otraHora),
-            ("Otra hora", _horaManual),
-            ("", _resumen));
-        var botones = Ui.Barra(_guardar, _cancelar);
-        botones.Dock = DockStyle.Bottom;
-        var contenedor = new Panel { Name = "contenedor", Dock = DockStyle.Fill, Padding = new Padding(20) };
-        contenedor.Controls.Add(formulario);
-        contenedor.Controls.Add(_actual);
-        contenedor.Controls.Add(botones);
+        _barberoEtiqueta.Name = "_barberoEtiqueta";
+        _barberoEtiqueta.Text = "Barbero";
+        _barberoEtiqueta.AutoSize = true;
+        _barberoEtiqueta.Anchor = AnchorStyles.Left;
+        _barberoEtiqueta.ForeColor = SystemColors.GrayText;
+        _barberoEtiqueta.Margin = new Padding(0, 8, 12, 4);
+        _fechaEtiqueta.Name = "_fechaEtiqueta";
+        _fechaEtiqueta.Text = "Fecha";
+        _fechaEtiqueta.AutoSize = true;
+        _fechaEtiqueta.Anchor = AnchorStyles.Left;
+        _fechaEtiqueta.ForeColor = SystemColors.GrayText;
+        _fechaEtiqueta.Margin = new Padding(0, 8, 12, 4);
+        _horaLibreEtiqueta.Name = "_horaLibreEtiqueta";
+        _horaLibreEtiqueta.Text = "Hora libre";
+        _horaLibreEtiqueta.AutoSize = true;
+        _horaLibreEtiqueta.Anchor = AnchorStyles.Left;
+        _horaLibreEtiqueta.ForeColor = SystemColors.GrayText;
+        _horaLibreEtiqueta.Margin = new Padding(0, 8, 12, 4);
+        _infoHorasEtiqueta.Name = "_infoHorasEtiqueta";
+        _infoHorasEtiqueta.AutoSize = true;
+        _infoHorasEtiqueta.Anchor = AnchorStyles.Left;
+        _infoHorasEtiqueta.ForeColor = SystemColors.GrayText;
+        _infoHorasEtiqueta.Margin = new Padding(0, 8, 12, 4);
+        _otraHoraEtiqueta.Name = "_otraHoraEtiqueta";
+        _otraHoraEtiqueta.AutoSize = true;
+        _otraHoraEtiqueta.Anchor = AnchorStyles.Left;
+        _otraHoraEtiqueta.ForeColor = SystemColors.GrayText;
+        _otraHoraEtiqueta.Margin = new Padding(0, 8, 12, 4);
+        _horaManualEtiqueta.Name = "_horaManualEtiqueta";
+        _horaManualEtiqueta.Text = "Otra hora";
+        _horaManualEtiqueta.AutoSize = true;
+        _horaManualEtiqueta.Anchor = AnchorStyles.Left;
+        _horaManualEtiqueta.ForeColor = SystemColors.GrayText;
+        _horaManualEtiqueta.Margin = new Padding(0, 8, 12, 4);
+        _resumenEtiqueta.Name = "_resumenEtiqueta";
+        _resumenEtiqueta.AutoSize = true;
+        _resumenEtiqueta.Anchor = AnchorStyles.Left;
+        _resumenEtiqueta.ForeColor = SystemColors.GrayText;
+        _resumenEtiqueta.Margin = new Padding(0, 8, 12, 4);
 
-        SuspendLayout();
+        _formulario.Name = "_formulario";
+        _formulario.ColumnCount = 2;
+        _formulario.RowCount = 7;
+        _formulario.AutoSize = true;
+        _formulario.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        _formulario.Dock = DockStyle.Top;
+        _formulario.Padding = new Padding(0, 0, 0, 8);
+        _formulario.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        _formulario.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        _formulario.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        _formulario.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        _formulario.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        _formulario.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        _formulario.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        _formulario.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        _formulario.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        _formulario.Controls.Add(_barberoEtiqueta, 0, 0);
+        _formulario.Controls.Add(_barbero, 1, 0);
+        _formulario.Controls.Add(_fechaEtiqueta, 0, 1);
+        _formulario.Controls.Add(_fecha, 1, 1);
+        _formulario.Controls.Add(_horaLibreEtiqueta, 0, 2);
+        _formulario.Controls.Add(_horaLibre, 1, 2);
+        _formulario.Controls.Add(_infoHorasEtiqueta, 0, 3);
+        _formulario.Controls.Add(_infoHoras, 1, 3);
+        _formulario.Controls.Add(_otraHoraEtiqueta, 0, 4);
+        _formulario.Controls.Add(_otraHora, 1, 4);
+        _formulario.Controls.Add(_horaManualEtiqueta, 0, 5);
+        _formulario.Controls.Add(_horaManual, 1, 5);
+        _formulario.Controls.Add(_resumenEtiqueta, 0, 6);
+        _formulario.Controls.Add(_resumen, 1, 6);
+        _botones.Name = "_botones";
+        _botones.Dock = DockStyle.Bottom;
+        _botones.AutoSize = true;
+        _botones.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        _botones.WrapContents = true;
+        _botones.Padding = new Padding(0, 0, 0, 8);
+        _botones.Controls.Add(_guardar);
+        _botones.Controls.Add(_cancelar);
+        _contenedor.Name = "_contenedor";
+        _contenedor.Dock = DockStyle.Fill;
+        _contenedor.Padding = new Padding(20);
+        _contenedor.Controls.Add(_formulario);
+        _contenedor.Controls.Add(_botones);
+        _contenedor.Controls.Add(_actual);
+
         Text = "Reprogramar cita";
-        Font = Ui.Fuente;
+        Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
         StartPosition = FormStartPosition.CenterParent;
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         MinimizeBox = false;
         ClientSize = new Size(500, 420);
-        BackColor = Ui.Superficie;
-        Icon = Ui.Icono();
+        BackColor = SystemColors.Window;
         AcceptButton = _guardar;
         CancelButton = _cancelar;
-        Controls.Add(contenedor);
+        Controls.Add(_contenedor);
+        _formulario.ResumeLayout(false);
+        _formulario.PerformLayout();
+        _botones.ResumeLayout(false);
+        _contenedor.ResumeLayout(false);
         ResumeLayout(false);
     }
 }

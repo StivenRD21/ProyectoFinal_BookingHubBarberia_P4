@@ -24,6 +24,7 @@ public partial class FrmNuevaCita : Form
     public FrmNuevaCita()
     {
         InitializeComponent();
+        Icon = Ui.Icono();
     }
 
     public FrmNuevaCita(Apis apis, DateTime fecha) : this()
@@ -240,5 +241,10 @@ public partial class FrmNuevaCita : Form
         {
             _guardar.Enabled = true;
         }
+    }
+
+    private void _cliente_SelectedIndexChanged(object sender, EventArgs e)
+    {
+
     }
 }

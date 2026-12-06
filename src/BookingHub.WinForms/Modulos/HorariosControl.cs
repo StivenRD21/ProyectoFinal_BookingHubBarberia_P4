@@ -23,6 +23,11 @@ public partial class HorariosControl : UserControl
     public HorariosControl()
     {
         InitializeComponent();
+        foreach (var dia in new[] { 1, 2, 3, 4, 5, 6, 0 })
+        {
+            var indice = _semana.Rows.Add(Dias[dia], false, "", "");
+            _semana.Rows[indice].Tag = (byte)dia;
+        }
     }
 
     public HorariosControl(Apis apis) : this()
@@ -61,16 +66,6 @@ public partial class HorariosControl : UserControl
         _agregar.Click += async (_, _) => await AgregarLibre();
         _eliminar.Click += async (_, _) => await EliminarLibre();
     }
-
-    private static Label Subtitulo(string texto) => new()
-    {
-        Text = texto,
-        Font = Ui.Destacado,
-        ForeColor = Ui.Tinta,
-        AutoSize = true,
-        Dock = DockStyle.Top,
-        Padding = new Padding(0, 0, 0, 8)
-    };
 
     private async Task Inicializar()
     {

@@ -1,5 +1,3 @@
-using BookingHub.WinForms.Infraestructura;
-
 namespace BookingHub.WinForms.Formularios;
 
 partial class FrmPrincipal
@@ -12,6 +10,7 @@ partial class FrmPrincipal
     private Label _usuario = null!;
     private Button _cerrarSesion = null!;
     private Panel _linea = null!;
+    private Label _vistaPrevia = null!;
 
     private void InitializeComponent()
     {
@@ -22,6 +21,14 @@ partial class FrmPrincipal
             Padding = new Padding(32, 24, 32, 24),
             BackColor = SystemColors.Control
         };
+        _vistaPrevia = new Label();
+        _vistaPrevia.Name = "_vistaPrevia";
+        _vistaPrevia.Text = "Los módulos aparecen aquí después de iniciar sesión.";
+        _vistaPrevia.AutoSize = true;
+        _vistaPrevia.ForeColor = SystemColors.GrayText;
+        _vistaPrevia.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point);
+        _vistaPrevia.Location = new Point(32, 32);
+        _contenido.Controls.Add(_vistaPrevia);
         _menu = new FlowLayoutPanel
         {
             Name = "_menu",
@@ -31,26 +38,34 @@ partial class FrmPrincipal
             Margin = Padding.Empty,
             Padding = Padding.Empty
         };
-        _logo = Ui.Logo(30);
-        _logo.Name = "_logo";
-        _logo.Location = new Point(28, 17);
+        _logo = new PictureBox
+        {
+            Name = "_logo",
+            SizeMode = PictureBoxSizeMode.Zoom,
+            Size = new Size(30, 30),
+            Location = new Point(28, 17)
+        };
         _marca = new Label
         {
             Name = "_marca",
-            Text = Ui.Marca,
-            Font = Ui.Destacado,
-            ForeColor = Ui.Tinta,
+            Text = "CerquilloApp",
+            Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point),
             AutoSize = true,
             Location = new Point(66, 20)
         };
         _usuario = new Label
         {
             Name = "_usuario",
-            ForeColor = Ui.TextoSuave,
+            ForeColor = SystemColors.GrayText,
             AutoSize = true
         };
-        _cerrarSesion = Ui.Enlace("Cerrar sesión");
-        _cerrarSesion.Name = "_cerrarSesion";
+        _cerrarSesion = new Button
+        {
+            Name = "_cerrarSesion",
+            Text = "Cerrar sesión",
+            AutoSize = true,
+            FlatStyle = FlatStyle.Standard
+        };
         _encabezado = new Panel
         {
             Name = "_encabezado",
@@ -58,7 +73,7 @@ partial class FrmPrincipal
             Height = AltoEncabezado,
             BackColor = SystemColors.Control
         };
-        _encabezado.Controls.AddRange(_logo, _marca, _menu, _usuario, _cerrarSesion);
+        _encabezado.Controls.AddRange(new Control[] { _logo, _marca, _menu, _usuario, _cerrarSesion });
         _linea = new Panel
         {
             Name = "_linea",
@@ -68,9 +83,8 @@ partial class FrmPrincipal
         };
 
         SuspendLayout();
-        Text = $"{Ui.Marca} · Recepción y caja";
-        Icon = Ui.Icono();
-        Font = Ui.Fuente;
+        Text = "CerquilloApp · Recepción y caja";
+        Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
         StartPosition = FormStartPosition.CenterScreen;
         Size = new Size(1200, 780);
         MinimumSize = new Size(960, 620);
