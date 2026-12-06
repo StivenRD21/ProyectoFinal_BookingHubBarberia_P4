@@ -12,6 +12,8 @@ public partial class FrmPrincipal : Form
     public FrmPrincipal()
     {
         InitializeComponent();
+        _logo.Image = Ui.ImagenLogo();
+        Icon = Ui.Icono();
     }
 
     public FrmPrincipal(Apis apis, Sesion sesion) : this()

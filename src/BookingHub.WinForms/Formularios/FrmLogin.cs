@@ -11,6 +11,8 @@ public partial class FrmLogin : Form
     public FrmLogin()
     {
         InitializeComponent();
+        _logo.Image = Ui.ImagenLogo();
+        Icon = Ui.Icono();
         ClientSize = new Size(_tarjeta.PreferredSize.Width + 120, _tarjeta.PreferredSize.Height + 100);
         Resize += (_, _) => Centrar();
         Load += (_, _) => Centrar();

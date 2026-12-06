@@ -18,6 +18,7 @@ public partial class FrmReprogramar : Form
     {
         _cita = null!;
         InitializeComponent();
+        Icon = Ui.Icono();
     }
 
     public FrmReprogramar(Apis apis, CitaDto cita) : this()

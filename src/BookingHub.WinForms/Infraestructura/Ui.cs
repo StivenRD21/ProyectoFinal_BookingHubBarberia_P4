@@ -37,15 +37,27 @@ public static class Ui
         Padding = new Padding(0, 0, 0, 14)
     };
 
-    public static Icon Icono() => new(Recurso("cerquilloapp.ico"));
+    public static Icon Icono()
+    {
+        using var recurso = Recurso("cerquilloapp.ico");
+        using var icono = new Icon(recurso);
+        return (Icon)icono.Clone();
+    }
 
     public static PictureBox Logo(int lado) => new()
     {
-        Image = Image.FromStream(Recurso("cerquilloapp-logo-192.png")),
+        Image = ImagenLogo(),
         SizeMode = PictureBoxSizeMode.Zoom,
         Size = new Size(lado, lado),
         Margin = Padding.Empty
     };
+
+    public static Image ImagenLogo()
+    {
+        using var recurso = Recurso("cerquilloapp-logo-192.png");
+        using var imagen = new Bitmap(recurso);
+        return new Bitmap(imagen);
+    }
 
     private static Stream Recurso(string nombre) =>
         typeof(Ui).Assembly.GetManifestResourceStream($"BookingHub.WinForms.Recursos.{nombre}")

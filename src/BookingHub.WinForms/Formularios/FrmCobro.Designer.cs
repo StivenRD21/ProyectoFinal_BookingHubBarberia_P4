@@ -1,5 +1,3 @@
-using BookingHub.WinForms.Infraestructura;
-
 namespace BookingHub.WinForms.Formularios;
 
 partial class FrmCobro
@@ -21,71 +19,141 @@ partial class FrmCobro
 
     private void InitializeComponent()
     {
-        _grilla = Ui.Grilla();
-        _grilla.Name = "_grilla";
-        _item = Ui.Lista();
-        _item.Name = "_item";
-        _item.Width = 260;
-        _cantidad = Ui.Numero(99, 0, 1);
-        _cantidad.Name = "_cantidad";
-        _cantidad.Width = 60;
-        _cantidad.Value = 1;
-        _descuento = Ui.Numero(100000);
-        _descuento.Name = "_descuento";
-        _descuento.Width = 90;
-        _metodo = Ui.Lista();
-        _metodo.Name = "_metodo";
-        _metodo.Width = 160;
-        _propina = Ui.Numero(100000);
-        _propina.Name = "_propina";
-        _propina.Width = 90;
+        _grilla = new DataGridView
+        {
+            Name = "_grilla",
+            Dock = DockStyle.Fill,
+            ReadOnly = true,
+            AllowUserToAddRows = false,
+            AllowUserToDeleteRows = false,
+            AllowUserToResizeRows = false,
+            SelectionMode = DataGridViewSelectionMode.FullRowSelect,
+            MultiSelect = false,
+            AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+            RowHeadersVisible = false,
+            BackgroundColor = SystemColors.Window
+        };
+        _item = new ComboBox { Name = "_item", DropDownStyle = ComboBoxStyle.DropDownList, Width = 260 };
+        _cantidad = new NumericUpDown { Name = "_cantidad", Maximum = 99, Minimum = 1, Value = 1, Width = 70 };
+        _descuento = new NumericUpDown { Name = "_descuento", Maximum = 100000, ThousandsSeparator = true, Width = 100 };
+        _metodo = new ComboBox { Name = "_metodo", DropDownStyle = ComboBoxStyle.DropDownList, Width = 160 };
+        _propina = new NumericUpDown { Name = "_propina", Maximum = 100000, ThousandsSeparator = true, Width = 100 };
         _referencia = new TextBox { Name = "_referencia", Width = 200 };
-        _total = new Label { Name = "_total", AutoSize = true, Font = Ui.Titulo };
-        _itbis = new Label { Name = "_itbis", AutoSize = true, ForeColor = Ui.TextoSuave };
-        _cobrar = Ui.Boton("Cobrar y emitir recibo", primario: true);
-        _cobrar.Name = "_cobrar";
-        _agregar = Ui.Boton("Agregar");
-        _agregar.Name = "_agregar";
-        _quitar = Ui.Boton("Quitar seleccionado");
-        _quitar.Name = "_quitar";
-        _cancelar = Ui.Boton("Cancelar");
-        _cancelar.Name = "_cancelar";
-        _cancelar.DialogResult = DialogResult.Cancel;
+        _total = new Label
+        {
+            Name = "_total",
+            AutoSize = true,
+            Text = "Total: RD$0.00",
+            Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point),
+            Margin = new Padding(0, 8, 20, 4)
+        };
+        _itbis = new Label
+        {
+            Name = "_itbis",
+            AutoSize = true,
+            Text = "Incluye ITBIS (18 %): RD$0.00",
+            ForeColor = SystemColors.GrayText,
+            Margin = new Padding(0, 8, 20, 4)
+        };
+        _cobrar = new Button
+        {
+            Name = "_cobrar",
+            Text = "Cobrar y emitir recibo",
+            AutoSize = true,
+            MinimumSize = new Size(0, 34),
+            Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point)
+        };
+        _agregar = new Button { Name = "_agregar", Text = "Agregar", AutoSize = true, MinimumSize = new Size(0, 34) };
+        _quitar = new Button { Name = "_quitar", Text = "Quitar seleccionado", AutoSize = true, MinimumSize = new Size(0, 34) };
+        _cancelar = new Button { Name = "_cancelar", Text = "Cancelar", AutoSize = true, MinimumSize = new Size(0, 34), DialogResult = DialogResult.Cancel };
         _encabezado = new Label
         {
             Name = "_encabezado",
-            Font = Ui.Destacado,
+            Text = "Detalle de la cita",
             AutoSize = true,
-            Dock = DockStyle.Top,
-            Padding = new Padding(0, 0, 0, 10)
+            Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point),
+            Dock = DockStyle.Fill,
+            Padding = new Padding(0, 0, 0, 8)
         };
 
-        var barraItems = Ui.Barra(
-            Ui.Etiqueta("Servicio o producto"), _item, Ui.Etiqueta("Cant."), _cantidad,
-            Ui.Etiqueta("Descuento"), _descuento, _agregar, _quitar);
-        var barraPago = Ui.Barra(
-            Ui.Etiqueta("Método de pago"), _metodo, Ui.Etiqueta("Propina"), _propina,
-            Ui.Etiqueta("Referencia"), _referencia);
-        barraPago.Dock = DockStyle.Bottom;
-        var barraTotal = Ui.Barra(_total, _itbis, _cobrar, _cancelar);
-        barraTotal.Dock = DockStyle.Bottom;
-        var contenedor = new Panel { Name = "contenedor", Dock = DockStyle.Fill, Padding = new Padding(20) };
-        contenedor.Controls.Add(_grilla);
-        contenedor.Controls.Add(barraItems);
-        contenedor.Controls.Add(_encabezado);
-        contenedor.Controls.Add(barraPago);
-        contenedor.Controls.Add(barraTotal);
+        var productos = new FlowLayoutPanel
+        {
+            Name = "productos",
+            Dock = DockStyle.Fill,
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            WrapContents = true,
+            Padding = new Padding(0, 4, 0, 4)
+        };
+        productos.Controls.Add(new Label { Text = "Servicio o producto", AutoSize = true, Margin = new Padding(0, 9, 6, 4) });
+        productos.Controls.Add(_item);
+        productos.Controls.Add(new Label { Text = "Cantidad", AutoSize = true, Margin = new Padding(0, 9, 6, 4) });
+        productos.Controls.Add(_cantidad);
+        productos.Controls.Add(new Label { Text = "Descuento", AutoSize = true, Margin = new Padding(0, 9, 6, 4) });
+        productos.Controls.Add(_descuento);
+        productos.Controls.Add(_agregar);
+        productos.Controls.Add(_quitar);
+
+        var pago = new FlowLayoutPanel
+        {
+            Name = "pago",
+            Dock = DockStyle.Fill,
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            WrapContents = true,
+            Padding = new Padding(0, 4, 0, 4)
+        };
+        pago.Controls.Add(new Label { Text = "Método de pago", AutoSize = true, Margin = new Padding(0, 9, 6, 4) });
+        pago.Controls.Add(_metodo);
+        pago.Controls.Add(new Label { Text = "Propina", AutoSize = true, Margin = new Padding(0, 9, 6, 4) });
+        pago.Controls.Add(_propina);
+        pago.Controls.Add(new Label { Text = "Referencia", AutoSize = true, Margin = new Padding(0, 9, 6, 4) });
+        pago.Controls.Add(_referencia);
+
+        var totales = new FlowLayoutPanel
+        {
+            Name = "totales",
+            Dock = DockStyle.Fill,
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            WrapContents = true,
+            FlowDirection = FlowDirection.LeftToRight,
+            Padding = new Padding(0, 4, 0, 4)
+        };
+        totales.Controls.Add(_total);
+        totales.Controls.Add(_itbis);
+        totales.Controls.Add(_cobrar);
+        totales.Controls.Add(_cancelar);
+
+        var contenido = new TableLayoutPanel
+        {
+            Name = "contenido",
+            Dock = DockStyle.Fill,
+            ColumnCount = 1,
+            RowCount = 5,
+            Padding = new Padding(20)
+        };
+        contenido.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        contenido.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        contenido.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        contenido.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        contenido.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        contenido.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        contenido.Controls.Add(_encabezado, 0, 0);
+        contenido.Controls.Add(productos, 0, 1);
+        contenido.Controls.Add(_grilla, 0, 2);
+        contenido.Controls.Add(pago, 0, 3);
+        contenido.Controls.Add(totales, 0, 4);
 
         SuspendLayout();
         Text = "Cobrar cita";
-        Font = Ui.Fuente;
+        Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
         StartPosition = FormStartPosition.CenterParent;
         Size = new Size(820, 640);
         MinimumSize = new Size(700, 560);
-        BackColor = Ui.Superficie;
-        Icon = Ui.Icono();
+        BackColor = SystemColors.Window;
         CancelButton = _cancelar;
-        Controls.Add(contenedor);
+        Controls.Add(contenido);
         ResumeLayout(false);
     }
 }

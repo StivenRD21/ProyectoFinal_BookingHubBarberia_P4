@@ -1,6 +1,3 @@
-using BookingHub.WinForms.Infraestructura;
-using BookingHub.WinForms.Models;
-
 namespace BookingHub.WinForms.Modulos;
 
 partial class HorariosControl
@@ -22,87 +19,118 @@ partial class HorariosControl
 
     private void InitializeComponent()
     {
-        _barbero = Ui.Lista();
-        _barbero.Name = "_barbero";
-        _barbero.Width = 260;
-        _semana = Ui.Grilla();
-        _semana.Name = "_semana";
-        _semana.ReadOnly = false;
-        _semana.AutoGenerateColumns = false;
-        _semana.SelectionMode = DataGridViewSelectionMode.CellSelect;
-        _semana.EditMode = DataGridViewEditMode.EditOnEnter;
+        _barbero = new ComboBox { Name = "_barbero", DropDownStyle = ComboBoxStyle.DropDownList, Width = 260 };
+        _semana = new DataGridView
+        {
+            Name = "_semana",
+            Dock = DockStyle.Fill,
+            ReadOnly = false,
+            AllowUserToAddRows = false,
+            AllowUserToDeleteRows = false,
+            AllowUserToResizeRows = false,
+            AutoGenerateColumns = false,
+            SelectionMode = DataGridViewSelectionMode.CellSelect,
+            MultiSelect = false,
+            EditMode = DataGridViewEditMode.EditOnEnter,
+            AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+            RowHeadersVisible = false,
+            BackgroundColor = SystemColors.Window
+        };
         _semana.Columns.Add(new DataGridViewTextBoxColumn { Name = "Dia", HeaderText = "Día", ReadOnly = true });
         _semana.Columns.Add(new DataGridViewCheckBoxColumn { Name = "Trabaja", HeaderText = "Trabaja", FillWeight = 60 });
         _semana.Columns.Add(new DataGridViewTextBoxColumn { Name = "Entrada", HeaderText = "Entrada (HH:mm)" });
         _semana.Columns.Add(new DataGridViewTextBoxColumn { Name = "Salida", HeaderText = "Salida (HH:mm)" });
-        foreach (var dia in new[] { 1, 2, 3, 4, 5, 6, 0 })
-        {
-            var fila = _semana.Rows[_semana.Rows.Add(Dias[dia], false, "", "")];
-            fila.Tag = (byte)dia;
-        }
         _avisoSemana = new Label
         {
             Name = "_avisoSemana",
             AutoSize = true,
-            ForeColor = Ui.TextoSuave,
-            MaximumSize = new Size(460, 0)
+            ForeColor = SystemColors.GrayText,
+            MaximumSize = new Size(460, 0),
+            Padding = new Padding(0, 8, 0, 8)
         };
-        _libres = Ui.Grilla();
-        _libres.Name = "_libres";
-        _libreBarbero = Ui.Lista();
-        _libreBarbero.Name = "_libreBarbero";
-        _libreTipo = Ui.Lista();
-        _libreTipo.Name = "_libreTipo";
-        _desde = new DateTimePicker
+        _libres = new DataGridView
         {
-            Name = "_desde",
-            Format = DateTimePickerFormat.Custom,
-            CustomFormat = "dd/MM/yyyy HH:mm"
+            Name = "_libres",
+            Dock = DockStyle.Fill,
+            ReadOnly = true,
+            AllowUserToAddRows = false,
+            AllowUserToDeleteRows = false,
+            SelectionMode = DataGridViewSelectionMode.FullRowSelect,
+            MultiSelect = false,
+            AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+            RowHeadersVisible = false,
+            BackgroundColor = SystemColors.Window
         };
-        _hasta = new DateTimePicker
-        {
-            Name = "_hasta",
-            Format = DateTimePickerFormat.Custom,
-            CustomFormat = "dd/MM/yyyy HH:mm"
-        };
+        _libreBarbero = new ComboBox { Name = "_libreBarbero", DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill };
+        _libreTipo = new ComboBox { Name = "_libreTipo", DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill };
+        _desde = new DateTimePicker { Name = "_desde", Format = DateTimePickerFormat.Custom, CustomFormat = "dd/MM/yyyy", Dock = DockStyle.Fill };
+        _hasta = new DateTimePicker { Name = "_hasta", Format = DateTimePickerFormat.Custom, CustomFormat = "dd/MM/yyyy", Dock = DockStyle.Fill };
         _diaCompleto = new CheckBox { Name = "_diaCompleto", Text = "Días completos", AutoSize = true, Checked = true };
-        _descripcion = new TextBox { Name = "_descripcion", MaxLength = 500 };
-        _guardarSemana = Ui.Boton("Guardar horario", primario: true);
-        _guardarSemana.Name = "_guardarSemana";
-        _porDefecto = Ui.Boton("Usar horario por defecto");
-        _porDefecto.Name = "_porDefecto";
-        _agregar = Ui.Boton("Agregar día libre", primario: true);
-        _agregar.Name = "_agregar";
-        _eliminar = Ui.Boton("Eliminar seleccionado");
-        _eliminar.Name = "_eliminar";
+        _descripcion = new TextBox { Name = "_descripcion", MaxLength = 500, Dock = DockStyle.Fill };
+        _guardarSemana = new Button { Name = "_guardarSemana", Text = "Guardar horario", AutoSize = true, MinimumSize = new Size(0, 34), Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point) };
+        _porDefecto = new Button { Name = "_porDefecto", Text = "Usar horario por defecto", AutoSize = true, MinimumSize = new Size(0, 34) };
+        _agregar = new Button { Name = "_agregar", Text = "Agregar día libre", AutoSize = true, MinimumSize = new Size(0, 34), Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point) };
+        _eliminar = new Button { Name = "_eliminar", Text = "Eliminar seleccionado", AutoSize = true, MinimumSize = new Size(0, 34) };
 
-        var panelSemana = new Panel { Name = "panelSemana", Dock = DockStyle.Fill, Padding = new Padding(0, 0, 16, 0) };
-        panelSemana.Controls.Add(Ui.EnPanel(_semana));
-        panelSemana.Controls.Add(Ui.Columna(Ui.Barra(Ui.Etiqueta("Barbero"), _barbero), _avisoSemana));
-        var accionesSemana = Ui.Barra(_guardarSemana, _porDefecto);
-        accionesSemana.Dock = DockStyle.Bottom;
+        var filtroSemana = new FlowLayoutPanel { Name = "filtroSemana", Dock = DockStyle.Top, AutoSize = true, WrapContents = true, Padding = new Padding(8) };
+        filtroSemana.Controls.Add(new Label { Text = "Barbero", AutoSize = true, Margin = new Padding(0, 9, 6, 4) });
+        filtroSemana.Controls.Add(_barbero);
+        var accionesSemana = new FlowLayoutPanel { Name = "accionesSemana", Dock = DockStyle.Bottom, AutoSize = true, WrapContents = true, Padding = new Padding(8) };
+        accionesSemana.Controls.Add(_guardarSemana);
+        accionesSemana.Controls.Add(_porDefecto);
+        var panelSemana = new Panel { Name = "panelSemana", Dock = DockStyle.Fill, Padding = new Padding(0, 0, 8, 0) };
+        panelSemana.Controls.Add(_semana);
         panelSemana.Controls.Add(accionesSemana);
-        panelSemana.Controls.Add(Subtitulo("Horario semanal"));
+        panelSemana.Controls.Add(_avisoSemana);
+        _avisoSemana.Dock = DockStyle.Bottom;
+        panelSemana.Controls.Add(filtroSemana);
 
-        var formularioLibre = Ui.Formulario(
-            ("Barbero", _libreBarbero),
-            ("Tipo", _libreTipo),
-            ("", _diaCompleto),
-            ("Desde", _desde),
-            ("Hasta", _hasta),
-            ("Motivo", _descripcion));
-        var panelLibres = new Panel { Name = "panelLibres", Dock = DockStyle.Fill, Padding = new Padding(16, 0, 0, 0) };
-        panelLibres.Controls.Add(Ui.EnPanel(_libres));
-        panelLibres.Controls.Add(Ui.Columna(formularioLibre, Ui.Barra(_agregar, _eliminar)));
-        panelLibres.Controls.Add(Subtitulo("Días libres y cierres"));
+        var formularioLibre = new TableLayoutPanel
+        {
+            Name = "formularioLibre",
+            ColumnCount = 2,
+            RowCount = 6,
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            Dock = DockStyle.Top,
+            Padding = new Padding(8)
+        };
+        formularioLibre.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        formularioLibre.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        formularioLibre.Controls.Add(new Label { Text = "Barbero", AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(0, 8, 12, 4) }, 0, 0);
+        formularioLibre.Controls.Add(_libreBarbero, 1, 0);
+        formularioLibre.Controls.Add(new Label { Text = "Tipo", AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(0, 8, 12, 4) }, 0, 1);
+        formularioLibre.Controls.Add(_libreTipo, 1, 1);
+        formularioLibre.Controls.Add(new Label { AutoSize = true }, 0, 2);
+        formularioLibre.Controls.Add(_diaCompleto, 1, 2);
+        formularioLibre.Controls.Add(new Label { Text = "Desde", AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(0, 8, 12, 4) }, 0, 3);
+        formularioLibre.Controls.Add(_desde, 1, 3);
+        formularioLibre.Controls.Add(new Label { Text = "Hasta", AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(0, 8, 12, 4) }, 0, 4);
+        formularioLibre.Controls.Add(_hasta, 1, 4);
+        formularioLibre.Controls.Add(new Label { Text = "Motivo", AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(0, 8, 12, 4) }, 0, 5);
+        formularioLibre.Controls.Add(_descripcion, 1, 5);
+        var accionesLibres = new FlowLayoutPanel { Name = "accionesLibres", Dock = DockStyle.Top, AutoSize = true, WrapContents = true, Padding = new Padding(8) };
+        accionesLibres.Controls.Add(_agregar);
+        accionesLibres.Controls.Add(_eliminar);
+        var tituloLibres = new Label { Name = "tituloLibres", Text = "Días libres y cierres", AutoSize = true, Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point), Dock = DockStyle.Top, Padding = new Padding(8) };
+        var panelLibres = new Panel { Name = "panelLibres", Dock = DockStyle.Fill, Padding = new Padding(8, 0, 0, 0) };
+        panelLibres.Controls.Add(_libres);
+        panelLibres.Controls.Add(accionesLibres);
+        panelLibres.Controls.Add(formularioLibre);
+        panelLibres.Controls.Add(tituloLibres);
 
-        var columnas = new TableLayoutPanel { Name = "columnas", Dock = DockStyle.Fill, ColumnCount = 2 };
-        columnas.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50f));
-        columnas.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50f));
-        columnas.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
+        var columnas = new TableLayoutPanel { Name = "columnas", Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1 };
+        columnas.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+        columnas.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+        columnas.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
         columnas.Controls.Add(panelSemana, 0, 0);
         columnas.Controls.Add(panelLibres, 1, 0);
-        Controls.Add(columnas);
-        Controls.Add(Ui.TituloModulo("Horarios y días libres"));
+        var contenido = new TableLayoutPanel { Name = "contenido", Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, Padding = new Padding(16) };
+        contenido.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        contenido.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        contenido.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        contenido.Controls.Add(new Label { Text = "Horarios y días libres", AutoSize = true, Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point), Padding = new Padding(0, 0, 0, 10) }, 0, 0);
+        contenido.Controls.Add(columnas, 0, 1);
+        Controls.Add(contenido);
     }
 }
