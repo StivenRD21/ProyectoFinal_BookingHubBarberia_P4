@@ -57,7 +57,7 @@ public partial class FrmNuevaCita : Form
         };
     }
 
-    private async void _guardar_Click(object? sender, EventArgs e) => await Guardar();
+    private async void _guardarCita_Click(object? sender, EventArgs e) => await GuardarCita();
 
     private async Task Cargar()
     {
@@ -174,7 +174,7 @@ public partial class FrmNuevaCita : Form
             : $"Total {Mensajes.Precio(Total)} · {DuracionMin} min · Elige una hora";
     }
 
-    private async Task Guardar()
+    private async Task GuardarCita()
     {
         var servicios = ServiciosElegidos();
         if (servicios.Count == 0 || _barbero.SelectedValue is not int barberoId || _estado.SelectedValue is not int estadoId)

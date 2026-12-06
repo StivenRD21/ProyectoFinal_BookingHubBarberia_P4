@@ -43,7 +43,7 @@ public partial class FrmReprogramar : Form
         };
     }
 
-    private async void _guardar_Click(object? sender, EventArgs e) => await Guardar();
+    private async void _guardarReprogramacion_Click(object? sender, EventArgs e) => await GuardarReprogramacion();
 
     private async Task Cargar()
     {
@@ -118,7 +118,7 @@ public partial class FrmReprogramar : Form
             : "Elige una hora.";
     }
 
-    private async Task Guardar()
+    private async Task GuardarReprogramacion()
     {
         if (_barbero.SelectedValue is not int barberoId || InicioElegido is not { } inicio)
         {

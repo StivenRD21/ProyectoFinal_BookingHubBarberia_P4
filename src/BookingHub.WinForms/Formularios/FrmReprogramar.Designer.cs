@@ -81,7 +81,7 @@ partial class FrmReprogramar
         _guardar.MinimumSize = new Size(0, 34);
         _guardar.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point);
         _guardar.Margin = new Padding(0, 4, 8, 4);
-        _guardar.Click += _guardar_Click;
+        _guardar.Click += _guardarReprogramacion_Click;
         _cancelar.Name = "_cancelar";
         _cancelar.Text = "Cancelar";
         _cancelar.AutoSize = true;
