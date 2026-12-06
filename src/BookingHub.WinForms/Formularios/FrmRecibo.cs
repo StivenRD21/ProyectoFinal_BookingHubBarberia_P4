@@ -22,7 +22,6 @@ public partial class FrmRecibo : Form
         Text = titulo;
         _texto.Text = contenido.Replace("\n", Environment.NewLine);
 
-        _imprimir.Click += (_, _) => Imprimir();
         Shown += (_, _) =>
         {
             _texto.SelectionStart = 0;
@@ -30,6 +29,8 @@ public partial class FrmRecibo : Form
             _imprimir.Focus();
         };
     }
+
+    private void _imprimir_Click(object? sender, EventArgs e) => Imprimir();
 
     private void Imprimir()
     {

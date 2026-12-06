@@ -26,10 +26,11 @@ public partial class FrmCobro : Form
         _encabezado.Text = $"{cita.ClienteNombre}  ·  {cita.BarberoNombre}  ·  {cita.FechaInicio:dd/MM/yyyy HH:mm}";
 
         Load += async (_, _) => await Cargar();
-        _agregar.Click += (_, _) => Agregar();
-        _quitar.Click += (_, _) => Quitar();
-        _cobrar.Click += async (_, _) => await Cobrar();
     }
+
+    private void _agregar_Click(object? sender, EventArgs e) => Agregar();
+    private void _quitar_Click(object? sender, EventArgs e) => Quitar();
+    private async void _cobrar_Click(object? sender, EventArgs e) => await Cobrar();
 
     private async Task Cargar()
     {

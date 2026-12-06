@@ -11,17 +11,37 @@ partial class FrmPrincipal
     private Button _cerrarSesion = null!;
     private Panel _linea = null!;
     private Label _vistaPrevia = null!;
+    private Button _agendaButton = null!;
+    private Button _cajaButton = null!;
+    private Button _clientesButton = null!;
+    private Button _catalogoButton = null!;
+    private Button _personalButton = null!;
+    private Button _horariosButton = null!;
+    private Button _reportesButton = null!;
 
     private void InitializeComponent()
     {
-        _contenido = new Panel
-        {
-            Name = "_contenido",
-            Dock = DockStyle.Fill,
-            Padding = new Padding(32, 24, 32, 24),
-            BackColor = SystemColors.Control
-        };
+        _contenido = new Panel();
         _vistaPrevia = new Label();
+        _menu = new FlowLayoutPanel();
+        _logo = new PictureBox();
+        _marca = new Label();
+        _usuario = new Label();
+        _cerrarSesion = new Button();
+        _agendaButton = new Button();
+        _cajaButton = new Button();
+        _clientesButton = new Button();
+        _catalogoButton = new Button();
+        _personalButton = new Button();
+        _horariosButton = new Button();
+        _reportesButton = new Button();
+        _encabezado = new Panel();
+        _linea = new Panel();
+
+        _contenido.Name = "_contenido";
+        _contenido.Dock = DockStyle.Fill;
+        _contenido.Padding = new Padding(32, 24, 32, 24);
+        _contenido.BackColor = SystemColors.Control;
         _vistaPrevia.Name = "_vistaPrevia";
         _vistaPrevia.Text = "Los módulos aparecen aquí después de iniciar sesión.";
         _vistaPrevia.AutoSize = true;
@@ -29,64 +49,136 @@ partial class FrmPrincipal
         _vistaPrevia.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point);
         _vistaPrevia.Location = new Point(32, 32);
         _contenido.Controls.Add(_vistaPrevia);
-        _menu = new FlowLayoutPanel
-        {
-            Name = "_menu",
-            AutoSize = true,
-            AutoSizeMode = AutoSizeMode.GrowAndShrink,
-            WrapContents = false,
-            Margin = Padding.Empty,
-            Padding = Padding.Empty
-        };
-        _logo = new PictureBox
-        {
-            Name = "_logo",
-            SizeMode = PictureBoxSizeMode.Zoom,
-            Size = new Size(30, 30),
-            Location = new Point(28, 17)
-        };
-        _marca = new Label
-        {
-            Name = "_marca",
-            Text = "CerquilloApp",
-            Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point),
-            AutoSize = true,
-            Location = new Point(66, 20)
-        };
-        _usuario = new Label
-        {
-            Name = "_usuario",
-            ForeColor = SystemColors.GrayText,
-            AutoSize = true
-        };
-        _cerrarSesion = new Button
-        {
-            Name = "_cerrarSesion",
-            Text = "Cerrar sesión",
-            AutoSize = true,
-            FlatStyle = FlatStyle.Standard
-        };
-        _encabezado = new Panel
-        {
-            Name = "_encabezado",
-            Dock = DockStyle.Top,
-            Height = AltoEncabezado,
-            BackColor = SystemColors.Control
-        };
-        _encabezado.Controls.AddRange(new Control[] { _logo, _marca, _menu, _usuario, _cerrarSesion });
-        _linea = new Panel
-        {
-            Name = "_linea",
-            Dock = DockStyle.Top,
-            Height = 2,
-            BackColor = SystemColors.ControlDark
-        };
+
+        _menu.Name = "_menu";
+        _menu.AutoSize = false;
+        _menu.Size = new Size(650, 64);
+        _menu.WrapContents = false;
+        _menu.Margin = Padding.Empty;
+        _menu.Padding = Padding.Empty;
+        _menu.Location = new Point(190, 0);
+        _agendaButton.Name = "_agendaButton";
+        _agendaButton.Text = "Agenda";
+        _cajaButton.Name = "_cajaButton";
+        _cajaButton.Text = "Caja";
+        _clientesButton.Name = "_clientesButton";
+        _clientesButton.Text = "Clientes";
+        _catalogoButton.Name = "_catalogoButton";
+        _catalogoButton.Text = "Catálogo";
+        _personalButton.Name = "_personalButton";
+        _personalButton.Text = "Personal";
+        _horariosButton.Name = "_horariosButton";
+        _horariosButton.Text = "Horarios";
+        _reportesButton.Name = "_reportesButton";
+        _reportesButton.Text = "Reportes";
+        _agendaButton.Click += _agendaButton_Click;
+        _cajaButton.Click += _cajaButton_Click;
+        _clientesButton.Click += _clientesButton_Click;
+        _catalogoButton.Click += _catalogoButton_Click;
+        _personalButton.Click += _personalButton_Click;
+        _horariosButton.Click += _horariosButton_Click;
+        _reportesButton.Click += _reportesButton_Click;
+        _agendaButton.AutoSize = true;
+        _agendaButton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        _agendaButton.Height = 64;
+        _agendaButton.MinimumSize = new Size(0, 64);
+        _agendaButton.Padding = new Padding(11, 0, 11, 0);
+        _agendaButton.Margin = Padding.Empty;
+        _agendaButton.FlatStyle = FlatStyle.Flat;
+        _agendaButton.UseVisualStyleBackColor = true;
+        _cajaButton.AutoSize = true;
+        _cajaButton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        _cajaButton.Height = 64;
+        _cajaButton.MinimumSize = new Size(0, 64);
+        _cajaButton.Padding = new Padding(11, 0, 11, 0);
+        _cajaButton.Margin = Padding.Empty;
+        _cajaButton.FlatStyle = FlatStyle.Flat;
+        _cajaButton.UseVisualStyleBackColor = true;
+        _clientesButton.AutoSize = true;
+        _clientesButton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        _clientesButton.Height = 64;
+        _clientesButton.MinimumSize = new Size(0, 64);
+        _clientesButton.Padding = new Padding(11, 0, 11, 0);
+        _clientesButton.Margin = Padding.Empty;
+        _clientesButton.FlatStyle = FlatStyle.Flat;
+        _clientesButton.UseVisualStyleBackColor = true;
+        _catalogoButton.AutoSize = true;
+        _catalogoButton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        _catalogoButton.Height = 64;
+        _catalogoButton.MinimumSize = new Size(0, 64);
+        _catalogoButton.Padding = new Padding(11, 0, 11, 0);
+        _catalogoButton.Margin = Padding.Empty;
+        _catalogoButton.FlatStyle = FlatStyle.Flat;
+        _catalogoButton.UseVisualStyleBackColor = true;
+        _personalButton.AutoSize = true;
+        _personalButton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        _personalButton.Height = 64;
+        _personalButton.MinimumSize = new Size(0, 64);
+        _personalButton.Padding = new Padding(11, 0, 11, 0);
+        _personalButton.Margin = Padding.Empty;
+        _personalButton.FlatStyle = FlatStyle.Flat;
+        _personalButton.UseVisualStyleBackColor = true;
+        _horariosButton.AutoSize = true;
+        _horariosButton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        _horariosButton.Height = 64;
+        _horariosButton.MinimumSize = new Size(0, 64);
+        _horariosButton.Padding = new Padding(11, 0, 11, 0);
+        _horariosButton.Margin = Padding.Empty;
+        _horariosButton.FlatStyle = FlatStyle.Flat;
+        _horariosButton.UseVisualStyleBackColor = true;
+        _reportesButton.AutoSize = true;
+        _reportesButton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        _reportesButton.Height = 64;
+        _reportesButton.MinimumSize = new Size(0, 64);
+        _reportesButton.Padding = new Padding(11, 0, 11, 0);
+        _reportesButton.Margin = Padding.Empty;
+        _reportesButton.FlatStyle = FlatStyle.Flat;
+        _reportesButton.UseVisualStyleBackColor = true;
+        _menu.Controls.Add(_agendaButton);
+        _menu.Controls.Add(_cajaButton);
+        _menu.Controls.Add(_clientesButton);
+        _menu.Controls.Add(_catalogoButton);
+        _menu.Controls.Add(_personalButton);
+        _menu.Controls.Add(_horariosButton);
+        _menu.Controls.Add(_reportesButton);
+        _logo.Name = "_logo";
+        _logo.SizeMode = PictureBoxSizeMode.Zoom;
+        _logo.Size = new Size(30, 30);
+        _logo.Location = new Point(28, 17);
+        _marca.Name = "_marca";
+        _marca.Text = "CerquilloApp";
+        _marca.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point);
+        _marca.AutoSize = true;
+        _marca.Location = new Point(66, 20);
+        _usuario.Name = "_usuario";
+        _usuario.ForeColor = SystemColors.GrayText;
+        _usuario.AutoSize = true;
+        _usuario.Location = new Point(880, 22);
+        _cerrarSesion.Name = "_cerrarSesion";
+        _cerrarSesion.Text = "Cerrar sesión";
+        _cerrarSesion.AutoSize = true;
+        _cerrarSesion.FlatStyle = FlatStyle.Standard;
+        _cerrarSesion.Location = new Point(1080, 15);
+        _cerrarSesion.Click += _cerrarSesion_Click;
+        _encabezado.Name = "_encabezado";
+        _encabezado.Dock = DockStyle.Top;
+        _encabezado.Height = 64;
+        _encabezado.BackColor = SystemColors.Control;
+        _encabezado.Controls.Add(_logo);
+        _encabezado.Controls.Add(_marca);
+        _encabezado.Controls.Add(_menu);
+        _encabezado.Controls.Add(_usuario);
+        _encabezado.Controls.Add(_cerrarSesion);
+        _linea.Name = "_linea";
+        _linea.Dock = DockStyle.Top;
+        _linea.Height = 2;
+        _linea.BackColor = SystemColors.ControlDark;
 
         SuspendLayout();
         Text = "CerquilloApp · Recepción y caja";
         Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
         StartPosition = FormStartPosition.CenterScreen;
-        Size = new Size(1200, 780);
+        ClientSize = new Size(1200, 780);
         MinimumSize = new Size(960, 620);
         BackColor = SystemColors.Control;
         DoubleBuffered = true;

@@ -35,9 +35,10 @@ public partial class ClientesControl : UserControl
         _buscar.TextChanged += (_, _) => Mostrar();
         _inactivos.CheckedChanged += async (_, _) => await Cargar();
         _grilla.SelectionChanged += async (_, _) => await Editar();
-        _nuevo.Click += (_, _) => Limpiar();
-        _guardar.Click += async (_, _) => await Guardar();
     }
+
+    private void _nuevo_Click(object? sender, EventArgs e) => Limpiar();
+    private async void _guardar_Click(object? sender, EventArgs e) => await Guardar();
 
     private async Task Cargar(int? seleccionar = null)
     {

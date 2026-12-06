@@ -24,11 +24,12 @@ public partial class CatalogoControl : UserControl
         Load += async (_, _) => await Cargar();
         _grilla.SelectionChanged += (_, _) => Editar();
         _tipo.SelectedIndexChanged += (_, _) => _duracion.Enabled = _tipo.SelectedIndex == 0;
-        _nuevo.Click += (_, _) => Limpiar();
-        _guardar.Click += async (_, _) => await Guardar();
-        _eliminar.Click += async (_, _) => await Eliminar();
         Limpiar();
     }
+
+    private void _nuevo_Click(object? sender, EventArgs e) => Limpiar();
+    private async void _guardar_Click(object? sender, EventArgs e) => await Guardar();
+    private async void _eliminar_Click(object? sender, EventArgs e) => await Eliminar();
 
     private async Task Cargar(int? seleccionar = null)
     {

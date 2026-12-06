@@ -32,6 +32,7 @@ partial class FrmRecibo
         _imprimir.Text = "Imprimir";
         _imprimir.AutoSize = true;
         _imprimir.MinimumSize = new Size(0, 34);
+        _imprimir.Click += _imprimir_Click;
         _cerrar.Name = "_cerrar";
         _cerrar.Text = "Cerrar";
         _cerrar.AutoSize = true;

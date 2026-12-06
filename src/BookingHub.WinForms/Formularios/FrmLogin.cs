@@ -13,7 +13,6 @@ public partial class FrmLogin : Form
         InitializeComponent();
         _logo.Image = Ui.ImagenLogo();
         Icon = Ui.Icono();
-        ClientSize = new Size(_tarjeta.PreferredSize.Width + 120, _tarjeta.PreferredSize.Height + 100);
         Resize += (_, _) => Centrar();
         Load += (_, _) => Centrar();
     }
@@ -22,8 +21,9 @@ public partial class FrmLogin : Form
     {
         _apis = apis;
         _sesion = sesion;
-        _entrar.Click += async (_, _) => await Entrar();
     }
+
+    private async void _entrar_Click(object? sender, EventArgs e) => await Entrar();
 
     private async Task Entrar()
     {

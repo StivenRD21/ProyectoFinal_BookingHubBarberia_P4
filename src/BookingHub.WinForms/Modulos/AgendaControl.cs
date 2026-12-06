@@ -27,12 +27,6 @@ public partial class AgendaControl : UserControl
         Load += async (_, _) => await Inicializar();
         _fecha.ValueChanged += async (_, _) => await Cargar();
         _barbero.SelectionChangeCommitted += async (_, _) => await Cargar();
-        _actualizar.Click += async (_, _) => await Cargar();
-        _cambiarEstado.Click += async (_, _) => await CambiarEstado();
-        _nueva.Click += async (_, _) => await NuevaCita();
-        _cobrar.Click += async (_, _) => await Cobrar();
-        _eliminar.Click += async (_, _) => await Eliminar();
-        _reprogramar.Click += async (_, _) => await Reprogramar();
         _grilla.CellDoubleClick += async (_, e) => { if (e.RowIndex >= 0) await Cobrar(); };
         _grilla.CellFormatting += ColorearEstado;
         _grilla.SelectionChanged += (_, _) => SincronizarEstado();
@@ -51,6 +45,13 @@ public partial class AgendaControl : UserControl
         _reloj.Start();
         Disposed += (_, _) => _reloj.Dispose();
     }
+
+    private async void _actualizar_Click(object? sender, EventArgs e) => await Cargar();
+    private async void _cambiarEstado_Click(object? sender, EventArgs e) => await CambiarEstado();
+    private async void _nueva_Click(object? sender, EventArgs e) => await NuevaCita();
+    private async void _cobrar_Click(object? sender, EventArgs e) => await Cobrar();
+    private async void _eliminar_Click(object? sender, EventArgs e) => await Eliminar();
+    private async void _reprogramar_Click(object? sender, EventArgs e) => await Reprogramar();
 
     private async Task Inicializar()
     {

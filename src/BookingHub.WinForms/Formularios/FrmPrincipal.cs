@@ -19,21 +19,23 @@ public partial class FrmPrincipal : Form
     public FrmPrincipal(Apis apis, Sesion sesion) : this()
     {
         _usuario.Text = $"{sesion.Actual!.Nombre} · {sesion.Actual.Rol}";
-        _cerrarSesion.Click += (_, _) =>
-        {
-            CerroSesion = true;
-            Close();
-        };
 
-        AgregarSeccion("Agenda", new AgendaControl(apis));
-        AgregarSeccion("Caja", new CajaControl(apis));
-        AgregarSeccion("Clientes", new ClientesControl(apis));
+        AgregarSeccion(_agendaButton, new AgendaControl(apis));
+        AgregarSeccion(_cajaButton, new CajaControl(apis));
+        AgregarSeccion(_clientesButton, new ClientesControl(apis));
         if (sesion.EsAdmin)
         {
-            AgregarSeccion("Catálogo", new CatalogoControl(apis));
-            AgregarSeccion("Personal", new PersonalControl(apis));
-            AgregarSeccion("Horarios", new HorariosControl(apis));
-            AgregarSeccion("Reportes", new ReportesControl(apis));
+            AgregarSeccion(_catalogoButton, new CatalogoControl(apis));
+            AgregarSeccion(_personalButton, new PersonalControl(apis));
+            AgregarSeccion(_horariosButton, new HorariosControl(apis));
+            AgregarSeccion(_reportesButton, new ReportesControl(apis));
+        }
+        else
+        {
+            _catalogoButton.Visible = false;
+            _personalButton.Visible = false;
+            _horariosButton.Visible = false;
+            _reportesButton.Visible = false;
         }
 
         _encabezado.Resize += (_, _) => AcomodarEncabezado();
@@ -95,27 +97,37 @@ public partial class FrmPrincipal : Form
         Close();
     }
 
-    private void AgregarSeccion(string titulo, UserControl modulo)
+    private void AgregarSeccion(Button boton, UserControl modulo)
     {
         if (_secciones.Count == 0)
             _contenido.Controls.Remove(_vistaPrevia);
-
-        var indice = _secciones.Count;
-        var boton = Ui.Boton(titulo);
-        boton.AutoSize = true;
-        boton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-        boton.Height = 64;
-        boton.MinimumSize = new Size(0, 64);
-        boton.Padding = new Padding(11, 0, 11, 0);
-        boton.Margin = Padding.Empty;
-        boton.Click += (_, _) => Mostrar(indice);
 
         modulo.Dock = DockStyle.Fill;
         modulo.BackColor = SystemColors.Control;
         modulo.Visible = false;
         _contenido.Controls.Add(modulo);
-        _menu.Controls.Add(boton);
         _secciones.Add((boton, modulo));
+    }
+
+    private void _cerrarSesion_Click(object? sender, EventArgs e)
+    {
+        CerroSesion = true;
+        Close();
+    }
+
+    private void _agendaButton_Click(object? sender, EventArgs e) => MostrarSeccion(_agendaButton);
+    private void _cajaButton_Click(object? sender, EventArgs e) => MostrarSeccion(_cajaButton);
+    private void _clientesButton_Click(object? sender, EventArgs e) => MostrarSeccion(_clientesButton);
+    private void _catalogoButton_Click(object? sender, EventArgs e) => MostrarSeccion(_catalogoButton);
+    private void _personalButton_Click(object? sender, EventArgs e) => MostrarSeccion(_personalButton);
+    private void _horariosButton_Click(object? sender, EventArgs e) => MostrarSeccion(_horariosButton);
+    private void _reportesButton_Click(object? sender, EventArgs e) => MostrarSeccion(_reportesButton);
+
+    private void MostrarSeccion(Button boton)
+    {
+        var indice = _secciones.FindIndex(seccion => seccion.Boton == boton);
+        if (indice >= 0)
+            Mostrar(indice);
     }
 
     private void Mostrar(int indice)
