@@ -1,12 +1,12 @@
 using Aplicada1.Core;
 using BookingHub.Application.DTOs;
-using BookingHub.Infrastructure.Data;
+using BookingHub.Application.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 namespace BookingHub.Application.Services;
 
 public class ReporteService(
-    IDbContextFactory<BookingHubContext> contextFactory
+    IBookingHubContextFactory contextFactory
 )
 {
     public async Task<Result<ReporteIngresosDto>> GetIngresos(DateOnly desde, DateOnly hasta)

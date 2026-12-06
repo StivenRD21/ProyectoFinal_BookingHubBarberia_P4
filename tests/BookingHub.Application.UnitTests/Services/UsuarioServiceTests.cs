@@ -1,7 +1,7 @@
 using BookingHub.Application.DTOs;
 using BookingHub.Application.Services;
 using BookingHub.Application.UnitTests.Infraestructura;
-using BookingHub.Infrastructure.Models;
+using BookingHub.Domain.Entities;
 
 namespace BookingHub.Application.UnitTests.Services;
 

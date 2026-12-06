@@ -1,3 +1,4 @@
+using BookingHub.Application.Persistence;
 using BookingHub.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -10,6 +11,7 @@ public static class DependencyInjection
     {
         services.AddDbContextFactory<BookingHubContext>(options =>
             options.UseSqlServer(connectionString));
+        services.AddSingleton<IBookingHubContextFactory, BookingHubContextFactory>();
 
         return services;
     }

@@ -1,12 +1,12 @@
 using Aplicada1.Core;
 using BookingHub.Application.DTOs;
-using BookingHub.Infrastructure.Data;
+using BookingHub.Application.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 namespace BookingHub.Application.Services;
 
 public class CatalogosService(
-    IDbContextFactory<BookingHubContext> contextFactory
+    IBookingHubContextFactory contextFactory
 )
 {
     public async Task<Result<List<EstadoCitaDto>>> GetEstadosCita()

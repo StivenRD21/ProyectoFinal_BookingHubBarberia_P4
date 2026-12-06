@@ -21,6 +21,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\BookingHub.Application\BookingHub.Application.csproj" />
+    <ProjectReference Include="..\..\src\BookingHub.Infrastructure\BookingHub.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

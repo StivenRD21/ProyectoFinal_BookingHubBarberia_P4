@@ -1,11 +1,11 @@
 using Aplicada1.Core;
 using BookingHub.Application.DTOs;
-using BookingHub.Infrastructure.Data;
+using BookingHub.Application.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 namespace BookingHub.Application.Services;
 
-public class DisponibilidadService(IDbContextFactory<BookingHubContext> contextFactory)
+public class DisponibilidadService(IBookingHubContextFactory contextFactory)
 {
     public const int IntervaloMin = 30;
     public const int DuracionMinima = 5;
@@ -84,7 +84,7 @@ public class DisponibilidadService(IDbContextFactory<BookingHubContext> contextF
     }
 
     private static async Task<List<(TimeOnly Apertura, TimeOnly Cierre)>> BloquesDeTrabajo(
-        BookingHubContext contexto, int barberoId, DateOnly fecha)
+        IBookingHubContext contexto, int barberoId, DateOnly fecha)
     {
         // diaSemana sigue a DayOfWeek de .NET: 0 = domingo ... 6 = sábado.
         var horarios = await contexto.HorariosBarberos

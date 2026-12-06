@@ -1,8 +1,8 @@
 using Aplicada1.Core;
 using BookingHub.Application.DTOs;
 using BookingHub.Application.Mapeos;
-using BookingHub.Infrastructure.Data;
-using BookingHub.Infrastructure.Models;
+using BookingHub.Application.Persistence;
+using BookingHub.Domain.Entities;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
@@ -10,7 +10,7 @@ using System.Linq.Expressions;
 namespace BookingHub.Application.Services;
 
 public class CitaService(
-    IDbContextFactory<BookingHubContext> contextFactory
+    IBookingHubContextFactory contextFactory
 ) : Aplicada1.Core.IServiceResult<CitaDto, int>
 {
     public async Task<Result> Guardar(CitaDto cita)

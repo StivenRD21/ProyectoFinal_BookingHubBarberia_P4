@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace BookingHub.Infrastructure.Models;
+namespace BookingHub.Domain.Entities;
 
 public partial class MetodosPago
 {

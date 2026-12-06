@@ -1,5 +1,5 @@
 using BookingHub.Application.DTOs;
-using BookingHub.Infrastructure.Models;
+using BookingHub.Domain.Entities;
 using Mapster;
 
 namespace BookingHub.Application.Mapeos;
