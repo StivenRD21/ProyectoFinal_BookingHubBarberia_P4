@@ -26,6 +26,7 @@ public static class DependencyInjection
         services.AddScoped<DisponibilidadService>();
         services.AddScoped<ReservaService>();
         services.AddScoped<AgendaBarberoService>();
+        services.AddScoped<IServiceResult<IndisponibilidadDto, int>>(provider => provider.GetRequiredService<AgendaBarberoService>());
 
         return services;
     }

@@ -160,11 +160,34 @@ public sealed class AgendaYReservasTests : IDisposable
             FechaInicio = _lunes.ToDateTime(TimeOnly.MinValue),
             FechaFin = _lunes.AddDays(1).ToDateTime(TimeOnly.MinValue)
         };
-        Assert.True((await _agenda.CrearIndisponibilidad(cierre)).IsSuccess);
+        Assert.True((await _agenda.Guardar(cierre)).IsSuccess);
 
         Assert.Empty(await HorasLibres(Carlos, _lunes));
         Assert.Empty(await HorasLibres(Luis, _lunes));
         Assert.NotEmpty(await HorasLibres(Carlos, _lunes.AddDays(1)));
+    }
+
+    [Fact]
+    public async Task DiaLibre_SePuedeBuscarListarYEliminar()
+    {
+        var tipos = await _agenda.GetTipos();
+        var dia = new IndisponibilidadDto
+        {
+            BarberoId = Carlos,
+            TipoIndisponibilidadId = tipos.Value![0].TipoIndisponibilidadId,
+            FechaInicio = _lunes.ToDateTime(TimeOnly.MinValue),
+            FechaFin = _lunes.AddDays(1).ToDateTime(TimeOnly.MinValue)
+        };
+        Assert.True((await _agenda.Guardar(dia)).IsSuccess);
+
+        var encontrado = await _agenda.Buscar(dia.IndisponibilidadId);
+        Assert.Equal(Carlos, encontrado.Value?.BarberoId);
+
+        var lista = await _agenda.GetList(i => i.BarberoId == Carlos);
+        Assert.Single(lista.Value!);
+
+        Assert.True((await _agenda.Eliminar(dia.IndisponibilidadId)).IsSuccess);
+        Assert.Null((await _agenda.Buscar(dia.IndisponibilidadId)).Value);
     }
 
     // ---------- Reservas de clientes ----------

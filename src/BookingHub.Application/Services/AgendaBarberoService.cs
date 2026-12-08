@@ -3,13 +3,32 @@ using BookingHub.Application.DTOs;
 using BookingHub.Application.Persistence;
 using BookingHub.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace BookingHub.Application.Services;
 
-/// <summary>Horarios semanales y días libres de los barberos.</summary>
-public class AgendaBarberoService(IBookingHubContextFactory contextFactory)
+/// <summary>
+/// Horarios semanales y días libres de los barberos. El contrato <c>IServiceResult</c>
+/// cubre los días libres (<see cref="IndisponibilidadDto"/>); los horarios semanales tienen
+/// sus propios métodos porque se reemplazan por semana completa.
+/// </summary>
+public class AgendaBarberoService(
+    IBookingHubContextFactory contextFactory
+) : Aplicada1.Core.IServiceResult<IndisponibilidadDto, int>
 {
     private static readonly string[] TiposPorDefecto = ["Día libre", "Vacaciones", "Enfermedad", "Feriado", "Otro"];
+
+    private static readonly Expression<Func<IndisponibilidadBarbero, IndisponibilidadDto>> Proyeccion = i => new IndisponibilidadDto
+    {
+        IndisponibilidadId = i.IndisponibilidadId,
+        BarberoId = i.BarberoId,
+        BarberoNombre = i.Barbero != null ? i.Barbero.Usuario.Nombre : null,
+        TipoIndisponibilidadId = i.TipoIndisponibilidadId,
+        Tipo = i.TipoIndisponibilidad.Descripcion,
+        Descripcion = i.Descripcion,
+        FechaInicio = i.FechaInicio,
+        FechaFin = i.FechaFin
+    };
 
     public async Task<Result<List<HorarioDto>?>> GetHorarios(int barberoId)
     {
@@ -91,21 +110,33 @@ public class AgendaBarberoService(IBookingHubContextFactory contextFactory)
             .AsNoTracking()
             .Where(i => i.FechaFin > desde && (barberoId == null || i.BarberoId == barberoId || i.BarberoId == null))
             .OrderBy(i => i.FechaInicio)
-            .Select(i => new IndisponibilidadDto
-            {
-                IndisponibilidadId = i.IndisponibilidadId,
-                BarberoId = i.BarberoId,
-                BarberoNombre = i.Barbero != null ? i.Barbero.Usuario.Nombre : null,
-                TipoIndisponibilidadId = i.TipoIndisponibilidadId,
-                Tipo = i.TipoIndisponibilidad.Descripcion,
-                Descripcion = i.Descripcion,
-                FechaInicio = i.FechaInicio,
-                FechaFin = i.FechaFin
-            })
+            .Select(Proyeccion)
             .ToListAsync();
     }
 
-    public async Task<Result> CrearIndisponibilidad(IndisponibilidadDto dto)
+    public async Task<Result<IndisponibilidadDto?>> Buscar(int id)
+    {
+        await using var contexto = await contextFactory.CreateDbContextAsync();
+        return await contexto.IndisponibilidadBarberos
+            .AsNoTracking()
+            .Where(i => i.IndisponibilidadId == id)
+            .Select(Proyeccion)
+            .FirstOrDefaultAsync();
+    }
+
+    public async Task<Result<List<IndisponibilidadDto>>> GetList(Expression<Func<IndisponibilidadDto, bool>> criterio)
+    {
+        await using var contexto = await contextFactory.CreateDbContextAsync();
+        return await contexto.IndisponibilidadBarberos
+            .AsNoTracking()
+            .Select(Proyeccion)
+            .Where(criterio)
+            .OrderBy(i => i.FechaInicio)
+            .ToListAsync();
+    }
+
+    /// <summary>Crea un día libre. El id se asigna al guardar y se devuelve en el mismo DTO.</summary>
+    public async Task<Result> Guardar(IndisponibilidadDto dto)
     {
         if (dto.FechaFin <= dto.FechaInicio)
             return Result.Failure(new Error("INDISPONIBILIDAD_FECHAS", "La fecha de fin debe ser posterior a la de inicio."));
@@ -131,7 +162,7 @@ public class AgendaBarberoService(IBookingHubContextFactory contextFactory)
         return Result.Success(true);
     }
 
-    public async Task<Result> EliminarIndisponibilidad(int id)
+    public async Task<Result> Eliminar(int id)
     {
         await using var contexto = await contextFactory.CreateDbContextAsync();
         var eliminado = await contexto.IndisponibilidadBarberos

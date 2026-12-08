@@ -1,3 +1,4 @@
+using Aplicada1.Core;
 using BookingHub.API.Seguridad;
 using BookingHub.Application.DTOs;
 using BookingHub.Application.Services;
@@ -10,7 +11,9 @@ namespace BookingHub.API.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize(Roles = RolesSistema.Personal)]
-public class IndisponibilidadesController(AgendaBarberoService agendaService) : ControllerBase
+public class IndisponibilidadesController(
+    AgendaBarberoService agendaService,
+    IServiceResult<IndisponibilidadDto, int> indisponibilidadService) : ControllerBase
 {
     /// <summary>Días libres que terminan después de <paramref name="desde"/> (hoy si no se indica).</summary>
     [HttpGet]
@@ -39,7 +42,7 @@ public class IndisponibilidadesController(AgendaBarberoService agendaService) : 
     [HttpPost]
     public async Task<ActionResult<IndisponibilidadDto>> PostIndisponibilidad(IndisponibilidadDto indisponibilidad)
     {
-        var result = await agendaService.CrearIndisponibilidad(indisponibilidad);
+        var result = await indisponibilidadService.Guardar(indisponibilidad);
 
         if (result.IsFailure)
             return BadRequest(result.Error);
@@ -51,7 +54,7 @@ public class IndisponibilidadesController(AgendaBarberoService agendaService) : 
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteIndisponibilidad(int id)
     {
-        var result = await agendaService.EliminarIndisponibilidad(id);
+        var result = await indisponibilidadService.Eliminar(id);
 
         if (result.IsFailure)
             return BadRequest(result.Error);

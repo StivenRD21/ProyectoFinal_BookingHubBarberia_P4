@@ -27,6 +27,7 @@ public sealed class ServiceResultRegistrationTests
         AssertSameService<CitaService, CitaDto>(serviceProvider);
         AssertSameService<PagoService, PagoDto>(serviceProvider);
         AssertSameService<UsuarioService, UsuarioDto>(serviceProvider);
+        AssertSameService<AgendaBarberoService, IndisponibilidadDto>(serviceProvider);
     }
 
     private static void AssertSameService<TService, TDto>(IServiceProvider provider)
