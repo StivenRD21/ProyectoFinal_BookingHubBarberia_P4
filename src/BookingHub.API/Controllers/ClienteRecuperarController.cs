@@ -16,10 +16,12 @@ public class ClienteRecuperarController(ReservaService reservaService) : Control
     [HttpPost("recuperar")]
     public async Task<ActionResult<NumeroClienteDto>> Recuperar(RecuperarNumeroDto datos)
     {
-        var numero = await reservaService.RecuperarNumero(datos.Nombre, datos.Telefono);
-        if (numero is null)
+        var result = await reservaService.RecuperarNumero(datos.Nombre, datos.Telefono);
+        if (result.IsFailure)
+            return BadRequest(result.Error);
+        if (result.Value is null)
             return NotFound(new Aplicada1.Core.Error("CLIENTE_NO_ENCONTRADO", "No encontramos un cliente con ese nombre y teléfono."));
 
-        return Ok(numero);
+        return Ok(result.Value);
     }
 }

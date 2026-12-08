@@ -30,8 +30,9 @@ public class CitasController(
         {
             if (clienteId is null)
                 return Unauthorized("Para ver la agenda completa hay que iniciar sesión como personal.");
-            if (!await reservaService.TelefonoCoincide(clienteId.Value, telefonoCliente))
-                return Unauthorized(new Aplicada1.Core.Error(ReservaService.ErrorNoVerificado, "El número de cliente y el teléfono no coinciden."));
+            var verificacion = await reservaService.VerificarTelefono(clienteId.Value, telefonoCliente);
+            if (verificacion.IsFailure)
+                return Unauthorized(verificacion.Error);
         }
 
         var desde = fecha?.ToDateTime(TimeOnly.MinValue);

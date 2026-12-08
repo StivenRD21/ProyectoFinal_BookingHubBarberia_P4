@@ -21,7 +21,19 @@ public class ReservaService(
     private const int CantidadMaxima = 10;
     private const int DigitosMinimos = 7;
 
-    public async Task<bool> TelefonoCoincide(int clienteId, string? telefono)
+    /// <summary>
+    /// Verifica que el teléfono sea el registrado para el cliente activo.
+    /// Devuelve éxito si coincide y el error <see cref="ErrorNoVerificado"/> si no.
+    /// </summary>
+    public async Task<Result> VerificarTelefono(int clienteId, string? telefono)
+    {
+        if (!await TelefonoCoincide(clienteId, telefono))
+            return Result.Failure(new Error(ErrorNoVerificado, "El número de cliente y el teléfono no coinciden."));
+
+        return Result.Success(true);
+    }
+
+    private async Task<bool> TelefonoCoincide(int clienteId, string? telefono)
     {
         var digitos = SoloDigitos(telefono);
         if (digitos.Length < DigitosMinimos)
@@ -43,8 +55,9 @@ public class ReservaService(
     /// </summary>
     public async Task<Result> Reservar(CitaDto cita, string? telefono)
     {
-        if (!await TelefonoCoincide(cita.ClienteId, telefono))
-            return Result.Failure(new Error(ErrorNoVerificado, "El número de cliente y el teléfono no coinciden."));
+        var verificacion = await VerificarTelefono(cita.ClienteId, telefono);
+        if (verificacion.IsFailure)
+            return verificacion;
 
         var pedidos = (cita.Detalles ?? [])
             .GroupBy(d => d.CatalogoItemId)
@@ -124,8 +137,9 @@ public class ReservaService(
         if (cita is null)
             return Result.Success<bool?>(null);
 
-        if (!await TelefonoCoincide(cita.ClienteId, telefono))
-            return Result.Failure<bool?>(new Error(ErrorNoVerificado, "El número de cliente y el teléfono no coinciden."));
+        var verificacion = await VerificarTelefono(cita.ClienteId, telefono);
+        if (verificacion.IsFailure)
+            return Result.Failure<bool?>(verificacion.Error);
         if (cita.LiberaHorario)
             return Result.Failure<bool?>(new Error("CITA_CANCELADA", "La cita ya estaba cancelada."));
         if (cita.Descripcion is not ("Pendiente" or "Confirmada") || cita.FechaInicio <= HoraLocal.Ahora)
@@ -146,14 +160,14 @@ public class ReservaService(
 
     /// <summary>
     /// Devuelve el número del cliente activo cuyo teléfono y nombre coinciden
-    /// (sin importar mayúsculas, tildes ni espacios de más). Null si no hay uno.
+    /// (sin importar mayúsculas, tildes ni espacios de más). El valor es null si no hay uno.
     /// </summary>
-    public async Task<NumeroClienteDto?> RecuperarNumero(string? nombre, string? telefono)
+    public async Task<Result<NumeroClienteDto?>> RecuperarNumero(string? nombre, string? telefono)
     {
         var digitos = SoloDigitos(telefono);
         var buscado = Normalizar(nombre);
         if (digitos.Length < DigitosMinimos || buscado.Length == 0)
-            return null;
+            return Result.Success<NumeroClienteDto?>(null);
 
         await using var contexto = await contextFactory.CreateDbContextAsync();
         var candidatos = await contexto.Clientes
@@ -163,7 +177,8 @@ public class ReservaService(
             .ToListAsync();
 
         var cliente = candidatos.FirstOrDefault(c => SoloDigitos(c.Telefono) == digitos && Normalizar(c.Nombre) == buscado);
-        return cliente is null ? null : new NumeroClienteDto(cliente.ClienteId, cliente.Nombre);
+        return Result.Success<NumeroClienteDto?>(
+            cliente is null ? null : new NumeroClienteDto(cliente.ClienteId, cliente.Nombre));
     }
 
     private static string Normalizar(string? texto)

@@ -236,9 +236,10 @@ public sealed class AgendaYReservasTests : IDisposable
     [InlineData("  cliente   DEMO ", "(809) 123-4567")]
     public async Task RecuperarNumero_ConNombreYTelefonoDelRegistro(string nombre, string telefono)
     {
-        var numero = await _reservas.RecuperarNumero(nombre, telefono);
+        var resultado = await _reservas.RecuperarNumero(nombre, telefono);
 
-        Assert.Equal(ClienteDemo, numero?.ClienteId);
+        Assert.True(resultado.IsSuccess);
+        Assert.Equal(ClienteDemo, resultado.Value?.ClienteId);
     }
 
     [Theory]
@@ -248,7 +249,10 @@ public sealed class AgendaYReservasTests : IDisposable
     [InlineData("", "8091234567")]
     public async Task RecuperarNumero_SiNoCoincideNoDevuelveNada(string nombre, string telefono)
     {
-        Assert.Null(await _reservas.RecuperarNumero(nombre, telefono));
+        var resultado = await _reservas.RecuperarNumero(nombre, telefono);
+
+        Assert.True(resultado.IsSuccess);
+        Assert.Null(resultado.Value);
     }
 
     // ---------- Cancelación por el cliente ----------
